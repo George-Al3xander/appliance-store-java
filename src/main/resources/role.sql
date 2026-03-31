@@ -1,0 +1,3 @@
+INSERT INTO ROLE (ID, NAME)
+VALUES (1, 'EMPLOYEE'),
+       (2, 'CLIENT');
