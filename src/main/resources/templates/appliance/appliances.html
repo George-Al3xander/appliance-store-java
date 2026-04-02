@@ -32,9 +32,9 @@
             <td><span class="float-end" th:text="${appliance.power}"/></td>
             <td><span class="float-end" th:text="${appliance.price}"/></td>
         </tr>
-
         </tbody>
     </table>
+    <div th:replace="~{fragments :: pagination(${appliances})}"></div>
     <a th:href="@{appliances/add}" class="btn btn-primary" th:text="#{appliance.btn.new}">New appliance</a>
 </div>
 </body>

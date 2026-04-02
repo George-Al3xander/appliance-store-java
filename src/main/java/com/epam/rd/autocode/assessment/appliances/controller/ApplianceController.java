@@ -4,6 +4,8 @@ import com.epam.rd.autocode.assessment.appliances.dto.appliance.GetApplianceResp
 import com.epam.rd.autocode.assessment.appliances.service.ApplianceService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.servlet.ModelAndView;
@@ -18,7 +20,10 @@ public class ApplianceController {
     }
 
     @GetMapping("/")
-    public ModelAndView getAppliances(Pageable pageable) {
+    public ModelAndView getAppliances(
+            @PageableDefault(size = 20, sort = "id", direction = Sort.Direction.ASC)
+            Pageable pageable
+    ) {
         Page<GetApplianceResponseDto> appliances = applianceService.getAllAppliances(pageable);
         return new ModelAndView(
                 "index",

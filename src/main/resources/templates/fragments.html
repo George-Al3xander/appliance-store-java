@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="pagination(entityPage)" aria-label="Pagination">
+    <ul class="pagination ml-auto">
+        <li th:each="pageNumber : ${#numbers.sequence(1, entityPage.totalPages)}"
+            th:classappend="${pageNumber == entityPage.number + 1} ? 'active' : ''"
+            class="page-item">
+
+            <a th:href="@{/(page=${pageNumber - 1}, size=${entityPage.size}, sort=${#strings.replace(entityPage.sort, ': ', ',')})}"
+               th:text="${pageNumber}"
+               class="page-link">1</a>
+        </li>
+    </ul>
+</nav>
+</body>
+</html>
