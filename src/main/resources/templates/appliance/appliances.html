@@ -1,19 +1,8 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <!-- Latest compiled and minified CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Latest compiled JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <title>Title</title>
-</head>
 <body>
-<header>
-    <div th:insert="~{menunavy::navy}"></div>
-</header>
-<main>
+
+<div th:fragment="appliances-table">
     <h1 th:text="#{appliance.header.list}">Appliances list</h1>
     <table class="table table-hover">
         <thead>
@@ -27,7 +16,7 @@
             <th th:text="#{object.appliance.characteristic}"></th>
             <th th:text="#{object.appliance.description}"></th>
             <th th:text="#{object.appliance.power}"></th>
-            <th>Price</th>
+            <th th:text="#{object.appliance.price}"></th>
         </tr>
         </thead>
         <tbody>
@@ -47,7 +36,6 @@
         </tbody>
     </table>
     <a th:href="@{appliances/add}" class="btn btn-primary" th:text="#{appliance.btn.new}">New appliance</a>
-</main>
-<div th:insert="~{footer::footer}"></div>
+</div>
 </body>
 </html>

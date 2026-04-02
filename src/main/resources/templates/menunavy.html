@@ -25,6 +25,14 @@
                 </ul>
             </div>
         </div>
+
+        <form action="">
+            <select name="lang" onchange="this.form.submit()" class="form-select"
+                    aria-label="Select locale">
+                <option value="en" th:selected="${#locale.language == 'en'}">English</option>
+                <option value="uk" th:selected="${#locale.language == 'uk'}">Українська</option>
+            </select>
+        </form>
     </nav>
 </div>
 <div th:fragment="line">
