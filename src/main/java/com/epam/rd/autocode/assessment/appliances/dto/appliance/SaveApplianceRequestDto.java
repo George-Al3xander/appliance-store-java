@@ -12,7 +12,7 @@ import java.math.BigDecimal;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class CreateApplianceRequestDto {
+public class SaveApplianceRequestDto {
     private String name;
     private Category category;
     private String model;
@@ -23,12 +23,12 @@ public class CreateApplianceRequestDto {
     private Integer power;
     private BigDecimal price;
 
-    public static CreateApplianceRequestDto fromEntity(Appliance appliance) {
-        return new CreateApplianceRequestDto(
+    public static SaveApplianceRequestDto fromEntity(Appliance appliance) {
+        return new SaveApplianceRequestDto(
                 appliance.getName(),
                 appliance.getCategory(),
                 appliance.getModel(),
-                appliance.getManufacturer() != null ? appliance.getManufacturer().getId() : null,
+                appliance.getManufacturer().getId(),
                 appliance.getPowerType(),
                 appliance.getCharacteristic(),
                 appliance.getDescription(),
@@ -36,5 +36,4 @@ public class CreateApplianceRequestDto {
                 appliance.getPrice()
         );
     }
-
 }
