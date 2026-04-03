@@ -1,18 +1,17 @@
 package com.epam.rd.autocode.assessment.appliances.service;
 
-import com.epam.rd.autocode.assessment.appliances.dto.client.GetClientResponseDto;
-import com.epam.rd.autocode.assessment.appliances.dto.client.SaveClientRequestDto;
+import com.epam.rd.autocode.assessment.appliances.dto.ClientDto;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 public interface ClientService {
-    Page<GetClientResponseDto> getAllClients();
+    Page<ClientDto> getAllClients();
 
-    Page<GetClientResponseDto> getAllClients(Pageable pageable);
+    Page<ClientDto> getAllClients(Pageable pageable);
 
-    GetClientResponseDto saveClient(SaveClientRequestDto dto);
+    ClientDto saveClient(ClientDto dto);
 
-    GetClientResponseDto updateClient(Long id, SaveClientRequestDto dto);
+    ClientDto updateClient(Long id, ClientDto dto);
 
     void deleteClient(Long id);
 }

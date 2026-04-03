@@ -1,76 +1,60 @@
 package com.epam.rd.autocode.assessment.appliances.service.impl;
 
-import com.epam.rd.autocode.assessment.appliances.dto.client.GetClientResponseDto;
-import com.epam.rd.autocode.assessment.appliances.dto.client.SaveClientRequestDto;
+import com.epam.rd.autocode.assessment.appliances.dto.ClientDto;
+import com.epam.rd.autocode.assessment.appliances.mapper.ClientMapper;
 import com.epam.rd.autocode.assessment.appliances.model.Client;
 import com.epam.rd.autocode.assessment.appliances.repository.ClientRepository;
 import com.epam.rd.autocode.assessment.appliances.service.ClientService;
 import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
-
 @Transactional
 @Service
+@RequiredArgsConstructor
 public class ClientServiceImpl implements ClientService {
 
     private final ClientRepository clientRepository;
+    private final ClientMapper clientMapper;
 
-    public ClientServiceImpl(
-            ClientRepository clientRepository
-    ) {
-        this.clientRepository = clientRepository;
-    }
 
     @Override
-    public Page<GetClientResponseDto> getAllClients() {
+    public Page<ClientDto> getAllClients() {
         Pageable pageable = PageRequest.of(0, 20, Sort.by("name").ascending());
 
         return getAllClients(pageable);
     }
 
     @Override
-    public Page<GetClientResponseDto> getAllClients(Pageable pageable) {
+    public Page<ClientDto> getAllClients(Pageable pageable) {
         Page<Client> entities = clientRepository.findAll(pageable);
 
-        return entities.map(GetClientResponseDto::fromEntity);
+        return entities.map(clientMapper::toDto);
     }
 
     @Override
-    public GetClientResponseDto saveClient(SaveClientRequestDto dto) {
-        Client client = new Client(
-                null,
-                dto.getName(),
-                dto.getEmail(),
-                dto.getPassword(),
-                dto.getCard()
-        );
+    public ClientDto saveClient(ClientDto dto) {
+        Client client = clientMapper.toEntity(dto);
 
         Client saved = clientRepository.save(client);
-        return GetClientResponseDto.fromEntity(saved);
+        return clientMapper.toDto(saved);
     }
 
     @Override
-    public GetClientResponseDto updateClient(Long id, SaveClientRequestDto dto) {
-        Optional<Client> clientOptional = clientRepository.findById(id);
-
-        if (clientOptional.isEmpty()) {
+    public ClientDto updateClient(Long id, ClientDto dto) {
+        if (!clientRepository.existsById(id)) {
             throw new RuntimeException("Client not found");
         }
 
-        Client client = clientOptional.get();
-
-        client.setName(dto.getName());
-        client.setEmail(dto.getEmail());
-        client.setPassword(dto.getPassword());
-        client.setCard(dto.getCard());
-
+        Client client = clientMapper.toEntity(dto);
+        client.setId(id);
         Client updated = clientRepository.save(client);
-        return GetClientResponseDto.fromEntity(updated);
+
+        return clientMapper.toDto(updated);
     }
 
     @Override
