@@ -1,4 +1,67 @@
 package com.epam.rd.autocode.assessment.appliances.service.impl;
 
-public class ManufacturerServiceImpl {
+
+import com.epam.rd.autocode.assessment.appliances.dto.ManufacturerDto;
+import com.epam.rd.autocode.assessment.appliances.mapper.ManufacturerMapper;
+import com.epam.rd.autocode.assessment.appliances.model.Manufacturer;
+import com.epam.rd.autocode.assessment.appliances.repository.ManufacturerRepository;
+import com.epam.rd.autocode.assessment.appliances.service.ManufacturerService;
+import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+
+@Transactional
+@Service
+@RequiredArgsConstructor
+public class ManufacturerServiceImpl implements ManufacturerService {
+
+    private final ManufacturerRepository manufacturerRepository;
+    private final ManufacturerMapper manufacturerMapper;
+
+    @Override
+    public Page<ManufacturerDto> getAllManufacturers() {
+        Pageable pageable = PageRequest.of(0, 20, Sort.by("name").ascending());
+
+        return getAllManufacturers(pageable);
+    }
+
+    @Override
+    public Page<ManufacturerDto> getAllManufacturers(Pageable pageable) {
+        Page<Manufacturer> entities = manufacturerRepository.findAll(pageable);
+
+        return entities.map(manufacturerMapper::toDto);
+    }
+
+    @Override
+    public ManufacturerDto updateManufacturer(Long id, ManufacturerDto dto) {
+        if (!manufacturerRepository.existsById(id)) {
+            throw new RuntimeException("Manufacturer not found");
+        }
+
+        Manufacturer manufacturer = manufacturerMapper.toEntity(dto);
+        manufacturer.setId(id);
+        Manufacturer updated = manufacturerRepository.save(manufacturer);
+
+        return manufacturerMapper.toDto(updated);
+    }
+
+    @Override
+    public ManufacturerDto saveManufacturer(ManufacturerDto dto) {
+        Manufacturer manufacturer = manufacturerMapper.toEntity(dto);
+
+        Manufacturer saved = manufacturerRepository.save(manufacturer);
+        return manufacturerMapper.toDto(saved);
+    }
+
+    @Override
+    public void deleteManufacturer(Long id) {
+        if (!manufacturerRepository.existsById(id)) {
+            throw new RuntimeException("Manufacturer not found");
+        }
+        manufacturerRepository.deleteById(id);
+    }
 }
