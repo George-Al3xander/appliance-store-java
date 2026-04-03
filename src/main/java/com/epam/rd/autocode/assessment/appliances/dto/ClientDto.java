@@ -1,8 +1,8 @@
 package com.epam.rd.autocode.assessment.appliances.dto;
 
+import com.epam.rd.autocode.assessment.appliances.validators.ClientCardConstraint;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -26,7 +26,6 @@ public class ClientDto {
 
     private String password;
 
-    @NotBlank
-    @Pattern(regexp = "^\\d{16}$")
+    @ClientCardConstraint
     private String card;
 }
