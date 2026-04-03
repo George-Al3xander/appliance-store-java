@@ -1,18 +1,17 @@
 package com.epam.rd.autocode.assessment.appliances.service;
 
-import com.epam.rd.autocode.assessment.appliances.dto.appliance.GetApplianceResponseDto;
-import com.epam.rd.autocode.assessment.appliances.dto.appliance.SaveApplianceRequestDto;
+import com.epam.rd.autocode.assessment.appliances.dto.ApplianceDto;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 public interface ApplianceService {
-    Page<GetApplianceResponseDto> getAllAppliances();
+    Page<ApplianceDto> getAllAppliances();
 
-    Page<GetApplianceResponseDto> getAllAppliances(Pageable pageable);
+    Page<ApplianceDto> getAllAppliances(Pageable pageable);
 
-    GetApplianceResponseDto saveAppliance(SaveApplianceRequestDto dto);
+    ApplianceDto saveAppliance(ApplianceDto dto);
 
-    GetApplianceResponseDto updateAppliance(Long id, SaveApplianceRequestDto dto);
+    ApplianceDto updateAppliance(Long id, ApplianceDto dto);
 
     void deleteAppliance(Long id);
 }

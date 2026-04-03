@@ -1,6 +1,6 @@
 package com.epam.rd.autocode.assessment.appliances.controller;
 
-import com.epam.rd.autocode.assessment.appliances.dto.appliance.GetApplianceResponseDto;
+import com.epam.rd.autocode.assessment.appliances.dto.ApplianceDto;
 import com.epam.rd.autocode.assessment.appliances.service.ApplianceService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -24,7 +24,7 @@ public class ApplianceController {
             @PageableDefault(size = 20, sort = "id", direction = Sort.Direction.ASC)
             Pageable pageable
     ) {
-        Page<GetApplianceResponseDto> appliances = applianceService.getAllAppliances(pageable);
+        Page<ApplianceDto> appliances = applianceService.getAllAppliances(pageable);
         return new ModelAndView(
                 "index",
                 "appliances",
