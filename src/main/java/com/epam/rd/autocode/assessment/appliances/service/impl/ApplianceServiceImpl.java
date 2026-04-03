@@ -2,6 +2,7 @@ package com.epam.rd.autocode.assessment.appliances.service.impl;
 
 
 import com.epam.rd.autocode.assessment.appliances.dto.ApplianceDto;
+import com.epam.rd.autocode.assessment.appliances.exception.EntityNotFound;
 import com.epam.rd.autocode.assessment.appliances.mapper.ApplianceMapper;
 import com.epam.rd.autocode.assessment.appliances.model.Appliance;
 import com.epam.rd.autocode.assessment.appliances.repository.ApplianceRepository;
@@ -39,7 +40,7 @@ public class ApplianceServiceImpl implements ApplianceService {
     @Override
     public ApplianceDto updateAppliance(Long id, ApplianceDto dto) {
         if (!applianceRepository.existsById(id)) {
-            throw new RuntimeException("Appliance not found");
+            throw new EntityNotFound("appliance");
         }
 
         Appliance appliance = applianceMapper.toEntity(dto);
@@ -60,7 +61,7 @@ public class ApplianceServiceImpl implements ApplianceService {
     @Override
     public void deleteAppliance(Long id) {
         if (!applianceRepository.existsById(id)) {
-            throw new RuntimeException("Appliance not found");
+            throw new EntityNotFound("appliance");
         }
         applianceRepository.deleteById(id);
     }

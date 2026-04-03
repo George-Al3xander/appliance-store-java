@@ -2,6 +2,7 @@ package com.epam.rd.autocode.assessment.appliances.service.impl;
 
 
 import com.epam.rd.autocode.assessment.appliances.dto.ManufacturerDto;
+import com.epam.rd.autocode.assessment.appliances.exception.EntityNotFound;
 import com.epam.rd.autocode.assessment.appliances.mapper.ManufacturerMapper;
 import com.epam.rd.autocode.assessment.appliances.model.Manufacturer;
 import com.epam.rd.autocode.assessment.appliances.repository.ManufacturerRepository;
@@ -39,7 +40,7 @@ public class ManufacturerServiceImpl implements ManufacturerService {
     @Override
     public ManufacturerDto updateManufacturer(Long id, ManufacturerDto dto) {
         if (!manufacturerRepository.existsById(id)) {
-            throw new RuntimeException("Manufacturer not found");
+            throw new EntityNotFound("manufacturer");
         }
 
         Manufacturer manufacturer = manufacturerMapper.toEntity(dto);
@@ -60,7 +61,7 @@ public class ManufacturerServiceImpl implements ManufacturerService {
     @Override
     public void deleteManufacturer(Long id) {
         if (!manufacturerRepository.existsById(id)) {
-            throw new RuntimeException("Manufacturer not found");
+            throw new EntityNotFound("manufacturer");
         }
         manufacturerRepository.deleteById(id);
     }
