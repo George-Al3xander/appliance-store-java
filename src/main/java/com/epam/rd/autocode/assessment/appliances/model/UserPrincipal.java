@@ -14,7 +14,9 @@ public class UserPrincipal implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return Collections.singleton(new SimpleGrantedAuthority("CLIENT"));
+        String role = "role_" + user.getRole().getName();
+
+        return Collections.singleton(new SimpleGrantedAuthority(role.toUpperCase()));
     }
 
     @Override
