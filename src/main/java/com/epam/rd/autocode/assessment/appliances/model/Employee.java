@@ -19,9 +19,10 @@ public class Employee extends User {
             String name,
             String email,
             String password,
-            String department
+            String department,
+            Role role
     ) {
-        super(id, name, email, password);
+        super(id, name, email, password, role);
         setDepartment(department);
     }
 
