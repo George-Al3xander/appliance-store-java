@@ -17,14 +17,23 @@
     <tr class="table-dark">
         <th th:text="#{object.manufacturer.id}">ID</th>
         <th th:text="#{object.manufacturer.name}">Name</th>
+        <th>Actions</th>
     </tr>
     </thead>
     <tbody>
     <tr th:each="manufacturer: ${manufacturers}">
         <td th:text="${manufacturer.id}"/>
         <td th:text="${manufacturer.name}"/>
-    </tr>
+        <td>
+            <a th:href="@{/manufacturers/edit/{id}(id=${manufacturer.id})}" class="btn btn-primary">Edit</a>
+            <form th:action="@{/manufacturers/delete/{id}(id=${manufacturer.id})}" th:method="delete">
+                <button type="submit" class="btn btn-danger"
+                        onclick="return confirm('Are you sure?')">Delete
+                </button>
+            </form>
 
+        </td>
+    </tr>
     </tbody>
 </table>
 <a th:href="@{manufacturers/add}" class="btn btn-primary" th:text="#{manufacturer.btn.new}"></a>
