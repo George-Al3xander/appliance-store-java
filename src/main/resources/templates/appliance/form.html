@@ -3,6 +3,7 @@
 <body>
 <body>
 <form th:fragment="applianceForm(actionUrl, applianceDto)"   th:action="${actionUrl}" th:object="${applianceDto}" method="post">
+  <input type="hidden" th:field="*{id}" />
   <p>
                <span th:text="#{object.appliance.name}">
                </span> <input type="text" th:field="*{name}"/>
@@ -52,7 +53,7 @@
   </p>
   <p>
     <span th:text="#{object.appliance.price}"></span>
-    <input type="number" min="0" th:field="*{price}"/>
+    <input type="number" min="0" th:field="*{price}" step="0.01"/>
   <p th:if="${#fields.hasErrors('price')}" th:errorclass="error" th:errors="*{price}" class="text-danger">Invalid field</p>
   </p>
   <p>
