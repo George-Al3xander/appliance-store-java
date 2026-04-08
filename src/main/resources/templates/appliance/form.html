@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<body>
+<form th:fragment="applianceForm(actionUrl, applianceDto)"   th:action="${actionUrl}" th:object="${applianceDto}" method="post">
+  <p>
+               <span th:text="#{object.appliance.name}">
+               </span> <input type="text" th:field="*{name}"/>
+  <p th:if="${#fields.hasErrors('name')}" th:errorclass="error" th:errors="*{name}" class="text-danger">Invalid field</p>
+  </p>
+  <p>
+    <span th:text="#{object.appliance.category}"></span>
+    <select th:field="*{category}">
+      <option th:each="category : ${categories}" th:value="${category}" th:text="${category}"></option>
+    </select>
+  <p th:if="${#fields.hasErrors('category')}" th:errorclass="error" th:errors="*{category}" class="text-danger">Invalid field</p>
+  </p>
+  <p>
+    <span th:text="#{object.appliance.model}"></span>
+    <input type="text" th:field="*{model}"/>
+  <p th:if="${#fields.hasErrors('model')}" th:errorclass="error" th:errors="*{model}" class="text-danger">Invalid field</p>
+  </p>
+  <p>
+    <span th:text="#{object.appliance.manufacturer}"></span>
+    <select th:field="*{manufacturer}">
+      <option th:each="manufacturer : ${manufacturers}" th:value="${manufacturer.getId()}"
+              th:text="${manufacturer.getName()}"></option>
+    </select>
+  <p th:if="${#fields.hasErrors('manufacturer')}" th:errorclass="error" th:errors="*{manufacturer}" class="text-danger">Invalid field</p>
+  </p>
+  <p>
+    <span th:text="#{object.appliance.powerType}"></span>
+    <select th:field="*{powerType}">
+      <option th:each="powerType : ${powerTypes}" th:value="${powerType}" th:text="${powerType}"></option>
+    </select>
+  <p th:if="${#fields.hasErrors('powerType')}" th:errorclass="error" th:errors="*{powerType}" class="text-danger">Invalid field</p>
+  </p>
+  <p>
+    <span th:text="#{object.appliance.characteristic}"></span>
+    <input type="text" th:field="*{characteristic}"/>
+  <p th:if="${#fields.hasErrors('characteristic')}" th:errorclass="error" th:errors="*{characteristic}" class="text-danger">Invalid field</p>
+  </p>
+  <p>
+    <span th:text="#{object.appliance.description}"></span>
+    <input type="text" th:field="*{description}"/>
+  <p th:if="${#fields.hasErrors('description')}" th:errorclass="error" th:errors="*{description}" class="text-danger">Invalid field</p>
+  </p>
+  <p>
+    <span th:text="#{object.appliance.power}"></span>
+    <input type="number" min="0" th:field="*{power}"/>
+  <p th:if="${#fields.hasErrors('power')}" th:errorclass="error" th:errors="*{power}" class="text-danger">Invalid field</p>
+  </p>
+  <p>
+    <span th:text="#{object.appliance.price}"></span>
+    <input type="number" min="0" th:field="*{price}"/>
+  <p th:if="${#fields.hasErrors('price')}" th:errorclass="error" th:errors="*{price}" class="text-danger">Invalid field</p>
+  </p>
+  <p>
+    <input type="submit" value="Submit"/>
+    <input type="reset" value="Reset"/>
+  </p>
+</form>
+</body>
+</html>
