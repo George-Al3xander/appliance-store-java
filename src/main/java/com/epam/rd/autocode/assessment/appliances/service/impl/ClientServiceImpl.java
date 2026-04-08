@@ -5,6 +5,7 @@ import com.epam.rd.autocode.assessment.appliances.exception.EntityNotFound;
 import com.epam.rd.autocode.assessment.appliances.mapper.ClientMapper;
 import com.epam.rd.autocode.assessment.appliances.model.Client;
 import com.epam.rd.autocode.assessment.appliances.repository.ClientRepository;
+import com.epam.rd.autocode.assessment.appliances.repository.RoleRepository;
 import com.epam.rd.autocode.assessment.appliances.service.ClientService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -12,6 +13,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Transactional
@@ -20,7 +22,19 @@ import org.springframework.stereotype.Service;
 public class ClientServiceImpl implements ClientService {
 
     private final ClientRepository clientRepository;
+    private final RoleRepository roleRepository;
     private final ClientMapper clientMapper;
+    private final PasswordEncoder passwordEncoder;
+
+    @Override
+    public ClientDto getClientById(Long id) {
+        System.out.println(id);
+        Client client = clientRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFound("client"));
+
+        return clientMapper.toDto(client);
+    }
+
 
     @Override
     public Page<ClientDto> getAllClients() {
@@ -38,8 +52,10 @@ public class ClientServiceImpl implements ClientService {
 
     @Override
     public ClientDto saveClient(ClientDto dto) {
-        Client client = clientMapper.toEntity(dto);
+        dto.setRole(roleRepository.findByName("CLIENT"));
+        dto.setPassword(passwordEncoder.encode(dto.getPassword()));
 
+        Client client = clientMapper.toEntity(dto);
         Client saved = clientRepository.save(client);
         return clientMapper.toDto(saved);
     }
