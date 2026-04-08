@@ -5,6 +5,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 public interface EmployeeService {
+    EmployeeDto getEmployeeById(Long id);
+
     Page<EmployeeDto> getAllEmployees();
 
     Page<EmployeeDto> getAllEmployees(Pageable pageable);

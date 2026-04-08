@@ -12,6 +12,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Transactional
@@ -21,7 +22,15 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     private final EmployeeRepository employeeRepository;
     private final EmployeeMapper employeeMapper;
+    private final PasswordEncoder passwordEncoder;
 
+    @Override
+    public EmployeeDto getEmployeeById(Long id) {
+        Employee employee = employeeRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFound("employee"));
+
+        return employeeMapper.toDto(employee);
+    }
 
     @Override
     public Page<EmployeeDto> getAllEmployees() {
@@ -39,6 +48,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     public EmployeeDto saveEmployee(EmployeeDto dto) {
+        dto.setPassword(passwordEncoder.encode(dto.getPassword()));
         Employee employee = employeeMapper.toEntity(dto);
 
         Employee saved = employeeRepository.save(employee);
