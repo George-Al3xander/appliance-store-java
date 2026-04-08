@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
-<body>
 <form th:fragment="applianceForm(actionUrl, applianceDto)"   th:action="${actionUrl}" th:object="${applianceDto}" method="post">
   <input type="hidden" th:field="*{id}" />
   <p>
