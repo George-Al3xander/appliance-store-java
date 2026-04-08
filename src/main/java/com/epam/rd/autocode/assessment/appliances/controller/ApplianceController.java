@@ -7,6 +7,7 @@ import com.epam.rd.autocode.assessment.appliances.model.Category;
 import com.epam.rd.autocode.assessment.appliances.model.PowerType;
 import com.epam.rd.autocode.assessment.appliances.repository.ManufacturerRepository;
 import com.epam.rd.autocode.assessment.appliances.service.ApplianceService;
+import com.epam.rd.autocode.assessment.appliances.util.PaginationHelper;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -29,6 +30,7 @@ public class ApplianceController {
     private final ApplianceService applianceService;
     private final ManufacturerMapper manufacturerMapper;
     private final ManufacturerRepository manufacturerRepository;
+    private final PaginationHelper paginationHelper;
 
     @GetMapping("/")
     public ModelAndView getAppliances(
@@ -85,14 +87,26 @@ public class ApplianceController {
             @Valid @ModelAttribute("applianceDto") ApplianceDto applianceDto,
             BindingResult result
     ) {
-
-
         if (!result.hasErrors()) {
             applianceService.updateAppliance(applianceDto.getId(), applianceDto);
             return new ModelAndView("redirect:/");
         }
 
         return new ModelAndView("appliance/editAppliance");
+    }
+
+    @PostMapping("/appliances/delete/{id}")
+    public ModelAndView editAppliance(
+            @PathVariable Long id,
+            Pageable pageable
+    ) {
+        applianceService.deleteAppliance(id);
+
+        return new ModelAndView(
+                "redirect:/?page=" + (pageable.getPageNumber() + 1) +
+                        "&size=" + pageable.getPageSize() +
+                        "&sort=" + paginationHelper.formatSort(pageable.getSort())
+        );
     }
 
     @ModelAttribute("manufacturers")

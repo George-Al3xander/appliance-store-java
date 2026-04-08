@@ -17,6 +17,7 @@
             <th th:text="#{object.appliance.description}"></th>
             <th th:text="#{object.appliance.power}"></th>
             <th th:text="#{object.appliance.price}"></th>
+            <th>Actions</th>
         </tr>
         </thead>
         <tbody>
@@ -31,6 +32,15 @@
             <td th:text="${appliance.description}"/>
             <td><span class="float-end" th:text="${appliance.power}"/></td>
             <td><span class="float-end" th:text="${appliance.price}"/></td>
+            <td>
+                <a th:href="@{/appliances/edit/{id}(id=${appliance.id})}" class="btn btn-primary">Edit</a>
+                <form th:action="@{/appliances/delete/{id}(id=${appliance.id})}" th:method="delete">
+                    <button type="submit" class="btn btn-danger"
+                            onclick="return confirm('Are you sure?')">Delete
+                    </button>
+                </form>
+
+            </td>
         </tr>
         </tbody>
     </table>
