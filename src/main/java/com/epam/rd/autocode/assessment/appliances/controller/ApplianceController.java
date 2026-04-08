@@ -73,7 +73,7 @@ public class ApplianceController {
     public ModelAndView editAppliancePage(
             @PathVariable Long applianceId
     ) {
-        ApplianceDto applianceDto = applianceService.getAppliance(applianceId);
+        ApplianceDto applianceDto = applianceService.getApplianceById(applianceId);
 
         return new ModelAndView(
                 "appliance/editAppliance",
@@ -96,7 +96,7 @@ public class ApplianceController {
     }
 
     @PostMapping("/appliances/delete/{id}")
-    public ModelAndView editAppliance(
+    public ModelAndView deleteAppliance(
             @PathVariable Long id,
             Pageable pageable
     ) {

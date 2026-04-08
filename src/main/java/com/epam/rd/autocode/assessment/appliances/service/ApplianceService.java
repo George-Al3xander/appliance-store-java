@@ -5,7 +5,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 public interface ApplianceService {
-    ApplianceDto getAppliance(Long id);
+    ApplianceDto getApplianceById(Long id);
 
     Page<ApplianceDto> getAllAppliances();
 

@@ -24,7 +24,7 @@ public class ApplianceServiceImpl implements ApplianceService {
     private final ApplianceMapper applianceMapper;
 
     @Override
-    public ApplianceDto getAppliance(Long id) {
+    public ApplianceDto getApplianceById(Long id) {
         Appliance appliance = applianceRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFound("appliance"));
 
