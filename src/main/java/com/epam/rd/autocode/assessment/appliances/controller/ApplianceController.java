@@ -1,23 +1,33 @@
 package com.epam.rd.autocode.assessment.appliances.controller;
 
 import com.epam.rd.autocode.assessment.appliances.dto.ApplianceDto;
+import com.epam.rd.autocode.assessment.appliances.dto.ManufacturerDto;
+import com.epam.rd.autocode.assessment.appliances.mapper.ManufacturerMapper;
+import com.epam.rd.autocode.assessment.appliances.model.Category;
+import com.epam.rd.autocode.assessment.appliances.model.PowerType;
+import com.epam.rd.autocode.assessment.appliances.repository.ManufacturerRepository;
 import com.epam.rd.autocode.assessment.appliances.service.ApplianceService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.ModelAndView;
-import org.springframework.web.servlet.view.RedirectView;
+
+import java.util.List;
 
 @Controller
+@RequiredArgsConstructor
 public class ApplianceController {
     private final ApplianceService applianceService;
-
-    public ApplianceController(ApplianceService applianceService) {
-        this.applianceService = applianceService;
-    }
+    private final ManufacturerMapper manufacturerMapper;
+    private final ManufacturerRepository manufacturerRepository;
 
     @GetMapping("/")
     public ModelAndView getAppliances(
@@ -25,6 +35,7 @@ public class ApplianceController {
             Pageable pageable
     ) {
         Page<ApplianceDto> appliances = applianceService.getAllAppliances(pageable);
+
         return new ModelAndView(
                 "index",
                 "appliances",
@@ -32,15 +43,61 @@ public class ApplianceController {
         );
     }
 
-    @GetMapping("/appliances")
-    public RedirectView redirectToIndex() {
-        return new RedirectView("/");
+    @GetMapping("/appliances/add")
+    public ModelAndView newAppliances() {
+        return new ModelAndView(
+                "appliance/newAppliance",
+                "applianceDto",
+                new ApplianceDto()
+        );
     }
 
+    @PostMapping("/appliances/new")
+    public ModelAndView addNewAppliance(
+            @Valid @ModelAttribute("applianceDto") ApplianceDto applianceDto,
+            BindingResult result
+    ) {
 
-    @GetMapping("/appliances/add")
-    public String newAppliances() {
-        return "appliance/newAppliance";
+        if (!result.hasErrors()) {
+            applianceService.saveAppliance(applianceDto);
+            return new ModelAndView("redirect:/");
+        }
+
+        return new ModelAndView("appliance/newAppliance");
+    }
+
+    @ModelAttribute("manufacturers")
+    public List<ManufacturerDto> manufacturers() {
+        return manufacturerRepository.findAll()
+                .stream()
+                .map(manufacturerMapper::toDto)
+                .toList();
+    }
+
+    @ModelAttribute("categories")
+    public List<Category> categories() {
+        return List.of(Category.BIG, Category.SMALL);
+    }
+
+    @ModelAttribute("powerTypes")
+    public List<PowerType> powerTypes() {
+        return List.of(PowerType.ACCUMULATOR, PowerType.AC110, PowerType.AC220);
+    }
+
+    @ModelAttribute
+    public List<String> applianceHeaders() {
+        return List.of(
+                "id",
+                "name",
+                "category",
+                "model",
+                "manufacturer",
+                "powerType",
+                "characteristic",
+                "description",
+                "power",
+                "price"
+        );
     }
 }
 
