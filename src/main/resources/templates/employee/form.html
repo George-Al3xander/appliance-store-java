@@ -3,9 +3,19 @@
 <body>
 <form th:fragment="employeeForm(actionUrl, employeeDto)" action="#" th:action="${actionUrl}" th:object="${employeeDto}"
       method="post">
-    <p><span th:text="#{object.user.name}"></span> <input type="text" th:field="*{name}"/></p>
-    <p><span th:text="#{object.user.email}"></span> <input type="text" th:field="*{email}"/></p>
-    <p><span th:text="#{object.employee.department}"></span> <input type="text" th:field="*{department}"/></p>
+    <input type="hidden" th:field="*{id}"/>
+    <p>
+        <span th:text="#{object.user.name}"></span> <input type="text" th:field="*{name}"/>
+        <p th:if="${#fields.hasErrors('name')}" th:errorclass="error" th:errors="*{name}" class="text-danger">Invalid field</p>
+    </p>
+    <p>
+        <span th:text="#{object.user.email}"></span> <input type="text" th:field="*{email}"/>
+        <p th:if="${#fields.hasErrors('email')}" th:errorclass="error" th:errors="*{email}" class="text-danger">Invalid field</p>
+    </p>
+    <p>
+        <span th:text="#{object.employee.department}"></span> <input type="text" th:field="*{department}"/>
+        <p th:if="${#fields.hasErrors('department')}" th:errorclass="error" th:errors="*{department}" class="text-danger">Invalid field</p>
+    </p>
     <p><input type="submit" value="Submit"/> <input type="reset" value="Reset"/></p>
 </form>
 </body>
