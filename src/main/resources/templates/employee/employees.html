@@ -20,9 +20,8 @@
         <th th:text="#{object.user.id}"></th>
         <th th:text="#{object.user.name}"></th>
         <th th:text="#{object.user.email}"></th>
-        <th th:text="#{object.user.password}"></th>
         <th th:text="#{object.employee.department}"></th>
-        <th >Operation</th>
+        <th >Actions</th>
     </tr>
     </thead>
     <tbody>
@@ -30,16 +29,15 @@
             <td th:text="${employee.id}"/>
             <td th:text="${employee.name}"/>
             <td th:text="${employee.email}"/>
-            <td th:text="${employee.password}"/>
             <td th:text="${employee.department}"/>
             <td>
-                <div>
-                    <a th:href="@{employees/}+${employee.id}+@{/delete}">
-                    <span class="icon">
-                          <i class="fa fa-minus"></i>
-                    </span>
-                    </a>
-                </div>
+                <a th:href="@{/employees/edit/{id}(id=${employee.id})}" class="btn btn-primary">Edit</a>
+                <form th:action="@{/employees/delete/{id}(id=${employee.id})}" th:method="delete">
+                    <button type="submit" class="btn btn-danger"
+                            onclick="return confirm('Are you sure?')">Delete
+                    </button>
+                </form>
+            </td>
             </td>
         </tr>
 
