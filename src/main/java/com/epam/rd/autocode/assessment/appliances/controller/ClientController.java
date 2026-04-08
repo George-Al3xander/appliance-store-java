@@ -2,7 +2,6 @@ package com.epam.rd.autocode.assessment.appliances.controller;
 
 import com.epam.rd.autocode.assessment.appliances.dto.ClientDto;
 import com.epam.rd.autocode.assessment.appliances.service.ClientService;
-import com.epam.rd.autocode.assessment.appliances.util.PaginationHelper;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -18,7 +17,6 @@ import org.springframework.web.servlet.ModelAndView;
 @RequestMapping("/clients")
 @RequiredArgsConstructor
 public class ClientController {
-    private final PaginationHelper paginationHelper;
     private final ClientService clientService;
 
     @GetMapping

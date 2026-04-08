@@ -28,7 +28,6 @@ public class ClientServiceImpl implements ClientService {
 
     @Override
     public ClientDto getClientById(Long id) {
-        System.out.println(id);
         Client client = clientRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFound("client"));
 
