@@ -24,6 +24,14 @@ public class ApplianceServiceImpl implements ApplianceService {
     private final ApplianceMapper applianceMapper;
 
     @Override
+    public ApplianceDto getAppliance(Long id) {
+        Appliance appliance = applianceRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFound("appliance"));
+
+        return applianceMapper.toDto(appliance);
+    }
+
+    @Override
     public Page<ApplianceDto> getAllAppliances() {
         Pageable pageable = PageRequest.of(0, 20, Sort.by("name").ascending());
 
