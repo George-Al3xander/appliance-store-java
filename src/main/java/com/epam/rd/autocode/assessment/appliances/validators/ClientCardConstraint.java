@@ -11,7 +11,7 @@ import java.lang.annotation.*;
 @Target({ElementType.METHOD, ElementType.FIELD})
 @Retention(RetentionPolicy.RUNTIME)
 public @interface ClientCardConstraint {
-    String message() default "Invalid client card";
+    String message() default "Invalid client card: must be a 16-digit numeric value";
 
     Class<?>[] groups() default {};
 
