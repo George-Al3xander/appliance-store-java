@@ -1,14 +1,14 @@
 INSERT INTO USERS (NAME, EMAIL, PASSWORD, ROLE_ID)
-VALUES ('Mercury', 'mercury@gmail.com', '111', 2),
-       ('Venus', 'venus@gmail.com', '222', 2),
-       ('Earth', 'earth@gmail.com', '333', 2),
-       ('Mars', 'IamGod@gmail.com', '444', 2),
-       ('Jupiter', 'jupiter@gmail.com', '55555', 2),
-       ('Saturn', 'saturn@gmail.com', '666', 2),
-       ('Uranus', 'uranus@gmail.com', '777', 2),
-       ('Neptune', 'neptune@gmail.com', '888', 2);
+VALUES ('Mercury', 'mercury@gmail.com', '$2a$10$QM7sXvYt8x/w.wC2jt7J8.K3jApUxzIxq/kLanouPQArS1habItAy', 2),
+       ('Venus', 'venus@gmail.com', '$2a$10$QM7sXvYt8x/w.wC2jt7J8.K3jApUxzIxq/kLanouPQArS1habItAy', 2),
+       ('Earth', 'earth@gmail.com', '$2a$10$QM7sXvYt8x/w.wC2jt7J8.K3jApUxzIxq/kLanouPQArS1habItAy', 2),
+       ('Mars', 'IamGod@gmail.com', '$2a$10$QM7sXvYt8x/w.wC2jt7J8.K3jApUxzIxq/kLanouPQArS1habItAy', 2),
+       ('Jupiter', 'jupiter@gmail.com', '$2a$10$QM7sXvYt8x/w.wC2jt7J8.K3jApUxzIxq/kLanouPQArS1habItAy', 2),
+       ('Saturn', 'saturn@gmail.com', '$2a$10$QM7sXvYt8x/w.wC2jt7J8.K3jApUxzIxq/kLanouPQArS1habItAy', 2),
+       ('Uranus', 'uranus@gmail.com', '$2a$10$QM7sXvYt8x/w.wC2jt7J8.K3jApUxzIxq/kLanouPQArS1habItAy', 2),
+       ('Neptune', 'neptune@gmail.com', '$2a$10$QM7sXvYt8x/w.wC2jt7J8.K3jApUxzIxq/kLanouPQArS1habItAy', 2);
 
-INSERT INTO CLIENT (USER_ID, CARD)
+INSERT INTO CLIENT (ID, CARD)
 VALUES (5, '5326-1111'),
        (6, '5326-2222'),
        (7, '5326-3333'),
