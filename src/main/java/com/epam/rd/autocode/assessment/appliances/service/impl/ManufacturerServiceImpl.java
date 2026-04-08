@@ -24,6 +24,14 @@ public class ManufacturerServiceImpl implements ManufacturerService {
     private final ManufacturerMapper manufacturerMapper;
 
     @Override
+    public ManufacturerDto getManufacturerById(Long id) {
+        Manufacturer manufacturer = manufacturerRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFound("manufacturer"));
+
+        return manufacturerMapper.toDto(manufacturer);
+    }
+
+    @Override
     public Page<ManufacturerDto> getAllManufacturers() {
         Pageable pageable = PageRequest.of(0, 20, Sort.by("name").ascending());
 

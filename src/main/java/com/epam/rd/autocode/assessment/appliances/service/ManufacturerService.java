@@ -5,6 +5,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 public interface ManufacturerService {
+    ManufacturerDto getManufacturerById(Long id);
+
     Page<ManufacturerDto> getAllManufacturers();
 
     Page<ManufacturerDto> getAllManufacturers(Pageable pageable);
