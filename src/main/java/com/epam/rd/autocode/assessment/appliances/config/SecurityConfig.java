@@ -26,7 +26,15 @@ public class SecurityConfig {
         return http
                 .authenticationProvider(authenticationProvider())
                 .authorizeHttpRequests(request -> request
-                        .requestMatchers("/register/**", "/login/**", "/css/**", "/js/**").permitAll()
+                        .requestMatchers(
+                                "/clients/add",
+                                "/employees/add",
+                                "/clients/new",
+                                "/employees/new",
+                                "/login/**",
+                                "/css/**",
+                                "/js/**")
+                        .permitAll()
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form

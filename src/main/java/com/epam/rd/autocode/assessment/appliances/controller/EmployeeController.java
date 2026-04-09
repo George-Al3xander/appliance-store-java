@@ -18,6 +18,7 @@ import org.springframework.web.servlet.ModelAndView;
 @RequiredArgsConstructor
 public class EmployeeController {
     private final EmployeeService employeeService;
+    private final static String DTO_KEY = "userDto";
 
     @GetMapping
     public ModelAndView getEmployees(
@@ -33,6 +34,29 @@ public class EmployeeController {
         );
     }
 
+    @GetMapping("/add")
+    public ModelAndView registerEmployeePage() {
+        return new ModelAndView(
+                "employee/newEmployee",
+                DTO_KEY,
+                new EmployeeDto()
+        );
+    }
+
+    @PostMapping("/new")
+    public ModelAndView addNewEmployee(
+            @Valid @ModelAttribute(DTO_KEY) EmployeeDto employeeDto,
+            BindingResult result
+    ) {
+
+        if (!result.hasErrors()) {
+            employeeService.saveEmployee(employeeDto);
+            return new ModelAndView("redirect:/");
+        }
+
+        return new ModelAndView("employee/newEmployee");
+    }
+
     @GetMapping("/edit/{employeeId}")
     public ModelAndView editEmployeesPage(
             @PathVariable Long employeeId
@@ -41,14 +65,14 @@ public class EmployeeController {
 
         return new ModelAndView(
                 "employee/editEmployee",
-                "employeeDto",
+                DTO_KEY,
                 employeeDto
         );
     }
 
     @PostMapping("/edit")
     public ModelAndView editEmployee(
-            @Valid @ModelAttribute("employeeDto") EmployeeDto employeeDto,
+            @Valid @ModelAttribute(DTO_KEY) EmployeeDto employeeDto,
             BindingResult result
     ) {
         if (!result.hasErrors()) {

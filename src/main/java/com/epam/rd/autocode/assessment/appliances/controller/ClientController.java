@@ -18,6 +18,7 @@ import org.springframework.web.servlet.ModelAndView;
 @RequiredArgsConstructor
 public class ClientController {
     private final ClientService clientService;
+    private final static String DTO_KEY = "userDto";
 
     @GetMapping
     public ModelAndView getClients(
@@ -33,6 +34,29 @@ public class ClientController {
         );
     }
 
+    @GetMapping("/add")
+    public ModelAndView newClientPage() {
+        return new ModelAndView(
+                "client/newClient",
+                "userDto",
+                new ClientDto()
+        );
+    }
+
+    @PostMapping("/new")
+    public ModelAndView addNewClient(
+            @Valid @ModelAttribute(DTO_KEY) ClientDto clientDto,
+            BindingResult result
+    ) {
+
+        if (!result.hasErrors()) {
+            clientService.saveClient(clientDto);
+            return new ModelAndView("redirect:/");
+        }
+
+        return new ModelAndView("client/newClient");
+    }
+
     @GetMapping("/edit/{clientId}")
     public ModelAndView editClientsPage(
             @PathVariable Long clientId
@@ -41,14 +65,14 @@ public class ClientController {
 
         return new ModelAndView(
                 "client/editClient",
-                "clientDto",
+                DTO_KEY,
                 clientDto
         );
     }
 
     @PostMapping("/edit")
     public ModelAndView editClient(
-            @Valid @ModelAttribute("clientDto") ClientDto clientDto,
+            @Valid @ModelAttribute(DTO_KEY) ClientDto clientDto,
             BindingResult result
     ) {
         if (!result.hasErrors()) {

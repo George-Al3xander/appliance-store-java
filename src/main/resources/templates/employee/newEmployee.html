@@ -12,8 +12,8 @@
 <body>
 <div th:insert="~{menunavy::navy}"></div>
 <h1 th:text="#{employee.btn.new}"></h1>
-<div th:replace="auth/fragments :: userForm(@{/register/employee},userDto,${false},${true} )">
-    Client form
+<div th:replace="auth/fragments :: userForm(@{/employees/new},${userDto},${false},${true} )">
+    Employee form
 </div>
 
 <div th:insert="~{footer::footer}"></div>
