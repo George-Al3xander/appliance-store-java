@@ -13,7 +13,10 @@
 <div th:insert="~{menunavy::navy}"></div>
 <!--<h1 th:text="#{client.btn.edit}"></h1>-->
 <div>
-    <div th:replace="client/form::clientForm(@{/clients/edit}, clientDto)">Client form</div>
+    <!--    <div th:replace="client/form::clientForm(@{/clients/edit}, clientDto)">Client form</div>-->
+    <div th:replace="auth/fragments :: userForm(@{/clients/edit},clientDto,${true},${false} )">
+        Client form
+    </div>
 </div>
 <div th:insert="~{footer::footer}"></div>
 </body>
