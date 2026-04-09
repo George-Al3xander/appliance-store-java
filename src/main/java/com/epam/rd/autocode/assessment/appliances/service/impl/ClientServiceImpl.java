@@ -51,22 +51,23 @@ public class ClientServiceImpl implements ClientService {
 
     @Override
     public ClientDto saveClient(ClientDto dto) {
-        dto.setRole(roleRepository.findByName("CLIENT"));
         dto.setPassword(passwordEncoder.encode(dto.getPassword()));
 
         Client client = clientMapper.toEntity(dto);
+        client.setRole(roleRepository.findByName("CLIENT"));
         Client saved = clientRepository.save(client);
         return clientMapper.toDto(saved);
     }
 
     @Override
     public ClientDto updateClient(Long id, ClientDto dto) {
-        if (!clientRepository.existsById(id)) {
-            throw new EntityNotFound("client");
-        }
+        Client client = clientRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFound("client"));
 
-        Client client = clientMapper.toEntity(dto);
-        client.setId(id);
+        client.setEmail(dto.getEmail());
+        client.setName(dto.getName());
+        client.setCard(dto.getCard());
+
         Client updated = clientRepository.save(client);
 
         return clientMapper.toDto(updated);

@@ -5,6 +5,7 @@ import com.epam.rd.autocode.assessment.appliances.exception.EntityNotFound;
 import com.epam.rd.autocode.assessment.appliances.mapper.EmployeeMapper;
 import com.epam.rd.autocode.assessment.appliances.model.Employee;
 import com.epam.rd.autocode.assessment.appliances.repository.EmployeeRepository;
+import com.epam.rd.autocode.assessment.appliances.repository.RoleRepository;
 import com.epam.rd.autocode.assessment.appliances.service.EmployeeService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -23,6 +24,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     private final EmployeeRepository employeeRepository;
     private final EmployeeMapper employeeMapper;
     private final PasswordEncoder passwordEncoder;
+    private final RoleRepository roleRepository;
 
     @Override
     public EmployeeDto getEmployeeById(Long id) {
@@ -50,6 +52,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     public EmployeeDto saveEmployee(EmployeeDto dto) {
         dto.setPassword(passwordEncoder.encode(dto.getPassword()));
         Employee employee = employeeMapper.toEntity(dto);
+        employee.setRole(roleRepository.findByName("EMPLOYEE"));
 
         Employee saved = employeeRepository.save(employee);
         return employeeMapper.toDto(saved);
@@ -57,12 +60,13 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     public EmployeeDto updateEmployee(Long id, EmployeeDto dto) {
-        if (!employeeRepository.existsById(id)) {
-            throw new EntityNotFound("employee");
-        }
+        Employee employee = employeeRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFound("employee"));
 
-        Employee employee = employeeMapper.toEntity(dto);
-        employee.setId(id);
+        employee.setEmail(dto.getEmail());
+        employee.setName(dto.getName());
+        employee.setName(dto.getDepartment());
+
         Employee updated = employeeRepository.save(employee);
 
         return employeeMapper.toDto(updated);
