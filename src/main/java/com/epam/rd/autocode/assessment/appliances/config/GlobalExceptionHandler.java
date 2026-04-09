@@ -38,10 +38,10 @@ public class GlobalExceptionHandler {
         log.error("Database error: {}", ex.getMessage());
 
         model.addAttribute(
-                "errorMessage",
+                "message",
                 "Database operation failed. Please try again."
         );
 
-        return "redirect:/";
+        return "error";
     }
 }
