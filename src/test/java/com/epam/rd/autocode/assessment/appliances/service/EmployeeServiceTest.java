@@ -113,7 +113,7 @@ class EmployeeServiceTest {
         Employee updated = new Employee();
         updated.setId(1L);
 
-        when(employeeRepository.existsById(1L)).thenReturn(true);
+        when(employeeRepository.findById(1L)).thenReturn(Optional.of(employee));
         when(employeeMapper.toEntity(dto)).thenReturn(employee);
         when(employeeRepository.save(employee)).thenReturn(updated);
         when(employeeMapper.toDto(updated)).thenReturn(dto);

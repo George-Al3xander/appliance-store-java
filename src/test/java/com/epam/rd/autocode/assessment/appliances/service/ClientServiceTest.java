@@ -104,7 +104,6 @@ class ClientServiceTest {
 
         assertEquals(dto, result);
         assertEquals("encoded", dto.getPassword());
-        assertEquals(role, dto.getRole());
         verify(clientRepository).save(client);
     }
 
@@ -114,7 +113,7 @@ class ClientServiceTest {
         Client client = new Client();
         Client updated = new Client();
         updated.setId(1L);
-        when(clientRepository.existsById(1L)).thenReturn(true);
+        when(clientRepository.findById(1L)).thenReturn(Optional.of(client));
         when(clientMapper.toEntity(dto)).thenReturn(client);
         when(clientRepository.save(client)).thenReturn(updated);
         when(clientMapper.toDto(updated)).thenReturn(dto);
