@@ -6,6 +6,7 @@ import com.epam.rd.autocode.assessment.appliances.exception.EntityNotFound;
 import com.epam.rd.autocode.assessment.appliances.mapper.EmployeeMapper;
 import com.epam.rd.autocode.assessment.appliances.model.Employee;
 import com.epam.rd.autocode.assessment.appliances.repository.EmployeeRepository;
+import com.epam.rd.autocode.assessment.appliances.repository.RoleRepository;
 import com.epam.rd.autocode.assessment.appliances.service.impl.EmployeeServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -25,13 +26,15 @@ class EmployeeServiceTest {
     private EmployeeMapper employeeMapper;
     private PasswordEncoder passwordEncoder;
     private EmployeeServiceImpl employeeService;
+    private RoleRepository roleRepository;
 
     @BeforeEach
     void setUp() {
         employeeRepository = mock(EmployeeRepository.class);
         employeeMapper = mock(EmployeeMapper.class);
         passwordEncoder = mock(PasswordEncoder.class);
-        employeeService = new EmployeeServiceImpl(employeeRepository, employeeMapper, passwordEncoder);
+        roleRepository = mock(RoleRepository.class);
+        employeeService = new EmployeeServiceImpl(employeeRepository, employeeMapper, passwordEncoder, roleRepository);
     }
 
     @Test
