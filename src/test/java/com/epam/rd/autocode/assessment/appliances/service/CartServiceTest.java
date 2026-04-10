@@ -33,6 +33,7 @@ class CartServiceTest {
 
         assertEquals(1, cart.size());
         assertEquals(1L, cart.get(applianceId));
+
         verify(applianceService, times(1)).getApplianceById(applianceId);
     }
 
@@ -50,6 +51,7 @@ class CartServiceTest {
 
         assertEquals(1, cart.size());
         assertEquals(3L, cart.get(applianceId));
+
         verify(applianceService, times(3)).getApplianceById(applianceId);
     }
 
@@ -105,5 +107,63 @@ class CartServiceTest {
         assertTrue(cart.isEmpty());
 
         verify(applianceService, times(1)).getApplianceById(applianceId);
+    }
+
+    @Test
+    void removeAppliance_whenCountGreaterThanOne_shouldDecrement() {
+        Long applianceId = 1L;
+
+        when(applianceService.getApplianceById(applianceId)).thenReturn(null);
+
+        cartService.addAppliance(applianceId);
+        cartService.addAppliance(applianceId);
+        cartService.addAppliance(applianceId);
+
+        cartService.removeAppliance(applianceId);
+
+        Map<Long, Long> cart = cartService.getCartAppliances();
+
+        assertEquals(2L, cart.get(applianceId));
+    }
+
+    @Test
+    void removeAppliance_whenCountIsOne_shouldRemoveEntry() {
+        Long applianceId = 2L;
+
+        when(applianceService.getApplianceById(applianceId)).thenReturn(null);
+
+        cartService.addAppliance(applianceId);
+
+        cartService.removeAppliance(applianceId);
+
+        Map<Long, Long> cart = cartService.getCartAppliances();
+
+        assertFalse(cart.containsKey(applianceId));
+    }
+
+    @Test
+    void clearCart_shouldEmptyCart() {
+        Long id = 1L;
+
+        when(applianceService.getApplianceById(id)).thenReturn(null);
+
+        cartService.addAppliance(id);
+        cartService.addAppliance(id);
+
+        cartService.clearCart();
+
+        assertTrue(cartService.getCartAppliances().isEmpty());
+    }
+
+    @Test
+    void getTotalItems_shouldReturnSumOfAllItems() {
+        when(applianceService.getApplianceById(1L)).thenReturn(null);
+        when(applianceService.getApplianceById(2L)).thenReturn(null);
+
+        cartService.addAppliance(1L);
+        cartService.addAppliance(1L);
+        cartService.addAppliance(2L);
+
+        assertEquals(3L, cartService.getTotalItems());
     }
 }
