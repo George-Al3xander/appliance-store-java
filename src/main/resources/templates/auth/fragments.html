@@ -8,7 +8,7 @@
     <input type="hidden" th:field="*{id}"/>
     <div class="form-group">
         <label for="email">Email address</label>
-        <input type="text" th:field="*{email}" class="form-control" id="email" aria-describedby="email"
+        <input type="email" th:field="*{email}" class="form-control" id="email" aria-describedby="email"
                placeholder="Enter email">
         <p th:if="${#fields.hasErrors('email')}" th:errorclass="error" th:errors="*{email}" class="text-danger">
             Errors</p>
@@ -36,6 +36,8 @@
     <div th:if="${includePassword}" class="form-group">
         <label for="password">Password</label>
         <input type="password" th:field="*{password}" class="form-control" id="password" placeholder="Password">
+        <p th:if="${#fields.hasErrors('password')}" th:errorclass="error" th:errors="*{password}"
+           class="text-danger">Errors</p>
     </div>
     <button type="submit" class="btn btn-primary">Submit</button>
 </form>
