@@ -1,4 +1,4 @@
-package com.epam.rd.autocode.assessment.appliances.validators;
+package com.epam.rd.autocode.assessment.appliances.validation;
 
 
 import jakarta.validation.Constraint;
