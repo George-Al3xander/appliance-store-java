@@ -65,7 +65,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 
         employee.setEmail(dto.getEmail());
         employee.setName(dto.getName());
-        employee.setName(dto.getDepartment());
+        employee.setDepartment(dto.getDepartment());
 
         Employee updated = employeeRepository.save(employee);
 
