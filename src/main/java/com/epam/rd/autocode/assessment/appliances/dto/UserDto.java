@@ -1,5 +1,6 @@
 package com.epam.rd.autocode.assessment.appliances.dto;
 
+import com.epam.rd.autocode.assessment.appliances.validation.OnCreate;
 import com.epam.rd.autocode.assessment.appliances.validation.StrongPasswordConstraint;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -24,6 +25,6 @@ public class UserDto {
     @Size(max = 255)
     private String email;
 
-    @StrongPasswordConstraint
+    @StrongPasswordConstraint(groups = OnCreate.class)
     private String password;
 }

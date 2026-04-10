@@ -1,32 +1,24 @@
 package com.epam.rd.autocode.assessment.appliances.dto;
 
 import com.epam.rd.autocode.assessment.appliances.validation.ClientCardConstraint;
-import com.epam.rd.autocode.assessment.appliances.validation.StrongPasswordConstraint;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
-import lombok.AllArgsConstructor;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
-@AllArgsConstructor
-public class ClientDto {
-
-    private Long id;
-
-    @NotBlank
-    @Size(min = 2, max = 100)
-    private String name;
-
-    @NotBlank
-    @Email
-    @Size(max = 255)
-    private String email;
-
-    @StrongPasswordConstraint
-    private String password;
+public class ClientDto extends UserDto {
+    public ClientDto(
+            Long id,
+            String name,
+            String email,
+            String password,
+            String card
+    ) {
+        super(id, name, email, password);
+        this.card = card;
+    }
 
     @ClientCardConstraint
     private String card;
