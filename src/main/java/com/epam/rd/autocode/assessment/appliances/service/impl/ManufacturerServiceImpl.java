@@ -13,6 +13,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 @Transactional
@@ -45,6 +46,7 @@ public class ManufacturerServiceImpl implements ManufacturerService {
         return entities.map(manufacturerMapper::toDto);
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @Override
     public ManufacturerDto updateManufacturer(Long id, ManufacturerDto dto) {
         if (!manufacturerRepository.existsById(id)) {
@@ -58,6 +60,7 @@ public class ManufacturerServiceImpl implements ManufacturerService {
         return manufacturerMapper.toDto(updated);
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @Override
     public ManufacturerDto saveManufacturer(ManufacturerDto dto) {
         Manufacturer manufacturer = manufacturerMapper.toEntity(dto);
@@ -66,6 +69,7 @@ public class ManufacturerServiceImpl implements ManufacturerService {
         return manufacturerMapper.toDto(saved);
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @Override
     public void deleteManufacturer(Long id) {
         if (!manufacturerRepository.existsById(id)) {

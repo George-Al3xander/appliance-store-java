@@ -13,6 +13,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -34,6 +35,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         return employeeMapper.toDto(employee);
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @Override
     public Page<EmployeeDto> getAllEmployees() {
         Pageable pageable = PageRequest.of(0, 20, Sort.by("name").ascending());
@@ -41,6 +43,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         return getAllEmployees(pageable);
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @Override
     public Page<EmployeeDto> getAllEmployees(Pageable pageable) {
         Page<Employee> entities = employeeRepository.findAll(pageable);
@@ -58,6 +61,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         return employeeMapper.toDto(saved);
     }
 
+    @PreAuthorize("hasRole('ADMIN') or hasRole('EMPLOYEE') or #id == authentication.principal.id")
     @Override
     public EmployeeDto updateEmployee(Long id, EmployeeDto dto) {
         Employee employee = employeeRepository.findById(id)
@@ -72,6 +76,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         return employeeMapper.toDto(updated);
     }
 
+    @PreAuthorize("hasRole('ADMIN') or hasRole('EMPLOYEE') or #id == authentication.principal.id")
     @Override
     public void deleteEmployee(Long id) {
         if (!employeeRepository.existsById(id)) {

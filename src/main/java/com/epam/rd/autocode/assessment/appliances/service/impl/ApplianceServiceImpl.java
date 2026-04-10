@@ -13,6 +13,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 @Transactional
@@ -45,6 +46,7 @@ public class ApplianceServiceImpl implements ApplianceService {
         return entities.map(applianceMapper::toDto);
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @Override
     public ApplianceDto updateAppliance(Long id, ApplianceDto dto) {
         if (!applianceRepository.existsById(id)) {
@@ -58,6 +60,7 @@ public class ApplianceServiceImpl implements ApplianceService {
         return applianceMapper.toDto(updated);
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @Override
     public ApplianceDto saveAppliance(ApplianceDto dto) {
         Appliance appliance = applianceMapper.toEntity(dto);
@@ -66,6 +69,7 @@ public class ApplianceServiceImpl implements ApplianceService {
         return applianceMapper.toDto(saved);
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @Override
     public void deleteAppliance(Long id) {
         if (!applianceRepository.existsById(id)) {

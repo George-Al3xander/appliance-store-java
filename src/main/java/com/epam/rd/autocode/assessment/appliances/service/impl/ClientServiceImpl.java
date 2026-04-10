@@ -13,6 +13,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -35,6 +36,7 @@ public class ClientServiceImpl implements ClientService {
     }
 
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @Override
     public Page<ClientDto> getAllClients() {
         Pageable pageable = PageRequest.of(0, 20, Sort.by("name").ascending());
@@ -42,6 +44,7 @@ public class ClientServiceImpl implements ClientService {
         return getAllClients(pageable);
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @Override
     public Page<ClientDto> getAllClients(Pageable pageable) {
         Page<Client> entities = clientRepository.findAll(pageable);
@@ -59,6 +62,7 @@ public class ClientServiceImpl implements ClientService {
         return clientMapper.toDto(saved);
     }
 
+    @PreAuthorize("hasRole('ADMIN') or hasRole('EMPLOYEE') or #id == authentication.principal.id")
     @Override
     public ClientDto updateClient(Long id, ClientDto dto) {
         Client client = clientRepository.findById(id)
@@ -72,7 +76,8 @@ public class ClientServiceImpl implements ClientService {
 
         return clientMapper.toDto(updated);
     }
-
+    
+    @PreAuthorize("hasRole('ADMIN') or hasRole('EMPLOYEE') or #id == authentication.principal.id")
     @Override
     public void deleteClient(Long id) {
         if (!clientRepository.existsById(id)) {
