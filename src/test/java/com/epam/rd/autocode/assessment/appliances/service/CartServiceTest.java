@@ -1,13 +1,21 @@
 package com.epam.rd.autocode.assessment.appliances.service;
 
+import com.epam.rd.autocode.assessment.appliances.dto.OrderRowDto;
 import com.epam.rd.autocode.assessment.appliances.exception.EntityNotFound;
+import com.epam.rd.autocode.assessment.appliances.model.Appliance;
+import com.epam.rd.autocode.assessment.appliances.repository.ApplianceRepository;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.math.BigDecimal;
+import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -16,154 +24,172 @@ import static org.mockito.Mockito.*;
 class CartServiceTest {
 
     @Mock
-    private ApplianceService applianceService;
+    private ApplianceRepository applianceRepository;
 
     @InjectMocks
     private CartService cartService;
 
-    @Test
-    void addAppliance_whenNewAppliance_shouldAddWithCountOne() {
-        Long applianceId = 1L;
+    private Appliance appliance1;
+    private Appliance appliance2;
 
-        when(applianceService.getApplianceById(applianceId)).thenReturn(null);
+    @BeforeEach
+    void setUp() {
+        appliance1 = new Appliance();
+        appliance1.setId(1L);
+        appliance1.setPrice(BigDecimal.valueOf(100));
 
-        cartService.addAppliance(applianceId);
-
-        Map<Long, Long> cart = cartService.getCartAppliances();
-
-        assertEquals(1, cart.size());
-        assertEquals(1L, cart.get(applianceId));
-
-        verify(applianceService, times(1)).getApplianceById(applianceId);
+        appliance2 = new Appliance();
+        appliance2.setId(2L);
+        appliance2.setPrice(BigDecimal.valueOf(50));
     }
 
     @Test
-    void addAppliance_whenApplianceAlreadyExists_shouldIncrementCount() {
-        Long applianceId = 2L;
+    void addAppliance_shouldAddNewItem() {
+        when(applianceRepository.findById(1L)).thenReturn(Optional.of(appliance1));
 
-        when(applianceService.getApplianceById(applianceId)).thenReturn(null);
+        cartService.addAppliance(1L);
 
-        cartService.addAppliance(applianceId);
-        cartService.addAppliance(applianceId);
-        cartService.addAppliance(applianceId);
+        Set<OrderRowDto> result = cartService.getCartAppliances();
 
-        Map<Long, Long> cart = cartService.getCartAppliances();
+        assertEquals(1, result.size());
 
-        assertEquals(1, cart.size());
-        assertEquals(3L, cart.get(applianceId));
+        OrderRowDto dto = result.iterator().next();
+        assertEquals(appliance1, dto.getAppliance());
+        assertEquals(1L, dto.getNumber());
+        assertEquals(BigDecimal.valueOf(100), dto.getAmount());
 
-        verify(applianceService, times(3)).getApplianceById(applianceId);
+        verify(applianceRepository, times(2)).findById(1L);
     }
 
     @Test
-    void addAppliance_whenDifferentAppliances_shouldMaintainSeparateCounts() {
-        Long firstId = 10L;
-        Long secondId = 20L;
+    void addAppliance_shouldIncreaseQuantity() {
+        when(applianceRepository.findById(1L)).thenReturn(Optional.of(appliance1));
 
-        when(applianceService.getApplianceById(firstId)).thenReturn(null);
-        when(applianceService.getApplianceById(secondId)).thenReturn(null);
+        cartService.addAppliance(1L);
+        cartService.addAppliance(1L);
 
-        cartService.addAppliance(firstId);
-        cartService.addAppliance(firstId);
-        cartService.addAppliance(secondId);
+        OrderRowDto dto = cartService.getCartAppliances().iterator().next();
 
-        Map<Long, Long> cart = cartService.getCartAppliances();
+        assertEquals(2L, dto.getNumber());
+        assertEquals(BigDecimal.valueOf(200), dto.getAmount());
 
-        assertEquals(2, cart.size());
-        assertEquals(2L, cart.get(firstId));
-        assertEquals(1L, cart.get(secondId));
-
-        verify(applianceService, times(2)).getApplianceById(firstId);
-        verify(applianceService, times(1)).getApplianceById(secondId);
+        verify(applianceRepository, atLeastOnce()).findById(1L);
     }
 
     @Test
-    void getCartAppliances_shouldReturnImmutableCopy() {
-        Long applianceId = 5L;
+    void removeAppliance_shouldDecreaseQuantity() {
+        when(applianceRepository.findById(1L)).thenReturn(Optional.of(appliance1));
 
-        when(applianceService.getApplianceById(applianceId)).thenReturn(null);
+        cartService.addAppliance(1L);
+        cartService.addAppliance(1L);
 
-        cartService.addAppliance(applianceId);
+        cartService.removeAppliance(1L);
 
-        Map<Long, Long> cart = cartService.getCartAppliances();
+        OrderRowDto dto = cartService.getCartAppliances().iterator().next();
 
-        assertThrows(UnsupportedOperationException.class,
-                () -> cart.put(99L, 1L));
+        assertEquals(1L, dto.getNumber());
+        assertEquals(BigDecimal.valueOf(100), dto.getAmount());
     }
 
     @Test
-    void addAppliance_whenApplianceServiceThrows_shouldPropagateEntityNotFound() {
-        Long applianceId = 100L;
+    void removeAppliance_shouldRemoveWhenZero() {
+        when(applianceRepository.findById(1L)).thenReturn(Optional.of(appliance1));
 
-        when(applianceService.getApplianceById(applianceId))
-                .thenThrow(new EntityNotFound("appliance"));
-
-        EntityNotFound exception = assertThrows(EntityNotFound.class,
-                () -> cartService.addAppliance(applianceId));
-
-        assertEquals("appliance not found!", exception.getMessage());
-
-        Map<Long, Long> cart = cartService.getCartAppliances();
-        assertTrue(cart.isEmpty());
-
-        verify(applianceService, times(1)).getApplianceById(applianceId);
-    }
-
-    @Test
-    void removeAppliance_whenCountGreaterThanOne_shouldDecrement() {
-        Long applianceId = 1L;
-
-        when(applianceService.getApplianceById(applianceId)).thenReturn(null);
-
-        cartService.addAppliance(applianceId);
-        cartService.addAppliance(applianceId);
-        cartService.addAppliance(applianceId);
-
-        cartService.removeAppliance(applianceId);
-
-        Map<Long, Long> cart = cartService.getCartAppliances();
-
-        assertEquals(2L, cart.get(applianceId));
-    }
-
-    @Test
-    void removeAppliance_whenCountIsOne_shouldRemoveEntry() {
-        Long applianceId = 2L;
-
-        when(applianceService.getApplianceById(applianceId)).thenReturn(null);
-
-        cartService.addAppliance(applianceId);
-
-        cartService.removeAppliance(applianceId);
-
-        Map<Long, Long> cart = cartService.getCartAppliances();
-
-        assertFalse(cart.containsKey(applianceId));
-    }
-
-    @Test
-    void clearCart_shouldEmptyCart() {
-        Long id = 1L;
-
-        when(applianceService.getApplianceById(id)).thenReturn(null);
-
-        cartService.addAppliance(id);
-        cartService.addAppliance(id);
-
-        cartService.clearCart();
+        cartService.addAppliance(1L);
+        cartService.removeAppliance(1L);
 
         assertTrue(cartService.getCartAppliances().isEmpty());
     }
 
     @Test
-    void getTotalItems_shouldReturnSumOfAllItems() {
-        when(applianceService.getApplianceById(1L)).thenReturn(null);
-        when(applianceService.getApplianceById(2L)).thenReturn(null);
+    void addAppliance_shouldThrowWhenNotFound() {
+        when(applianceRepository.findById(1L)).thenReturn(Optional.empty());
+
+        assertThrows(EntityNotFound.class, () -> cartService.addAppliance(1L));
+
+        verify(applianceRepository).findById(1L);
+    }
+
+    @Test
+    void getCartAppliances_shouldThrowWhenItemMissingLater() {
+        when(applianceRepository.findById(1L))
+                .thenReturn(Optional.of(appliance1))
+                .thenReturn(Optional.empty());
+
+        cartService.addAppliance(1L);
+
+        assertThrows(EntityNotFound.class, () -> cartService.getCartAppliances());
+    }
+
+    @Test
+    void getCartAppliances_shouldReturnMultipleItems() {
+        when(applianceRepository.findById(1L)).thenReturn(Optional.of(appliance1));
+        when(applianceRepository.findById(2L)).thenReturn(Optional.of(appliance2));
+
+        cartService.addAppliance(1L);
+        cartService.addAppliance(2L);
+        cartService.addAppliance(2L);
+
+        Set<OrderRowDto> result = cartService.getCartAppliances();
+
+        assertEquals(2, result.size());
+
+        Map<Long, OrderRowDto> map = new HashMap<>();
+        for (OrderRowDto dto : result) {
+            map.put(dto.getAppliance().getId(), dto);
+        }
+
+        assertEquals(1L, map.get(1L).getNumber());
+        assertEquals(2L, map.get(2L).getNumber());
+
+        assertEquals(BigDecimal.valueOf(100), map.get(1L).getAmount());
+        assertEquals(BigDecimal.valueOf(100), map.get(2L).getAmount());
+    }
+
+    @Test
+    void clearCart_shouldRemoveEverything() {
+        when(applianceRepository.findById(1L)).thenReturn(Optional.of(appliance1));
+
+        cartService.addAppliance(1L);
+        cartService.addAppliance(1L);
+
+        cartService.clearCart();
+
+        assertTrue(cartService.getCartAppliances().isEmpty());
+        assertEquals(0L, cartService.getTotalItems());
+    }
+
+    @Test
+    void getTotalItems_shouldReturnCorrectSum() {
+        when(applianceRepository.findById(1L)).thenReturn(Optional.of(appliance1));
+        when(applianceRepository.findById(2L)).thenReturn(Optional.of(appliance2));
 
         cartService.addAppliance(1L);
         cartService.addAppliance(1L);
         cartService.addAppliance(2L);
 
         assertEquals(3L, cartService.getTotalItems());
+    }
+
+    @Test
+    void removeAppliance_shouldDoNothingWhenNotPresent() {
+        cartService.removeAppliance(1L);
+
+        assertTrue(cartService.getCartAppliances().isEmpty());
+        verifyNoInteractions(applianceRepository);
+    }
+
+    @Test
+    void cartShouldRemainConsistentAcrossCalls() {
+        when(applianceRepository.findById(1L)).thenReturn(Optional.of(appliance1));
+
+        cartService.addAppliance(1L);
+
+        Set<OrderRowDto> first = cartService.getCartAppliances();
+        Set<OrderRowDto> second = cartService.getCartAppliances();
+
+        assertEquals(first.size(), second.size());
+        assertEquals(first.iterator().next().getNumber(),
+                second.iterator().next().getNumber());
     }
 }
