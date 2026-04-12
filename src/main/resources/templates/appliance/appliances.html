@@ -1,51 +1,104 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Appliances List</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .table thead th {
+            vertical-align: middle;
+            text-align: center;
+        }
+
+        .table tbody td {
+            vertical-align: middle;
+        }
+
+        .btn-group-form {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .float-end {
+            float: right !important;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+    </style>
+</head>
 <body>
+<div class="container my-5" th:fragment="appliances-table">
+    <h1 class="mb-4 text-center" th:text="#{appliance.header.list}">Appliances List</h1>
+    <a sec:authorize="hasAnyRole('ADMIN','EMPLOYEE')" th:href="@{appliances/add}" class="btn btn-success"
+       th:text="#{appliance.btn.new}">New Appliance</a>
 
-<div th:fragment="appliances-table">
-    <h1 th:text="#{appliance.header.list}">Appliances list</h1>
-    <table class="table table-hover">
-        <thead>
-        <tr class="table-dark">
-            <th th:text="#{object.appliance.id}"></th>
-            <th th:text="#{object.appliance.name}"></th>
-            <th th:text="#{object.appliance.category}"></th>
-            <th th:text="#{object.appliance.model}"></th>
-            <th th:text="#{object.appliance.manufacturer}"></th>
-            <th th:text="#{object.appliance.powerType}"></th>
-            <th th:text="#{object.appliance.characteristic}"></th>
-            <th th:text="#{object.appliance.description}"></th>
-            <th th:text="#{object.appliance.power}"></th>
-            <th th:text="#{object.appliance.price}"></th>
-            <th>Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="appliance: ${appliances}">
-            <td><span class="float-end" th:text="${appliance.id}"/></td>
-            <td th:text="${appliance.name}"/>
-            <td><span class="float-end" th:text="${appliance.category}"/></td>
-            <td th:text="${appliance.model}"/>
-            <td><span class="float-end" th:text="${appliance.manufacturer.getName()}"/></td>
-            <td th:text="${appliance.powerType}"/>
-            <td th:text="${appliance.characteristic}"/>
-            <td th:text="${appliance.description}"/>
-            <td><span class="float-end" th:text="${appliance.power}"/></td>
-            <td><span class="float-end" th:text="${appliance.price}"/></td>
-            <td>
-                <a th:href="@{/appliances/edit/{id}(id=${appliance.id})}" class="btn btn-primary">Edit</a>
-                <form th:action="@{/appliances/delete/{id}(id=${appliance.id})}" th:method="delete">
-                    <button type="submit" class="btn btn-danger"
-                            onclick="return confirm('Are you sure?')">Delete
-                    </button>
-                </form>
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered align-middle">
+            <thead class="table-dark">
+            <tr>
+                <th th:text="#{object.appliance.id}">ID</th>
+                <th th:text="#{object.appliance.name}">Name</th>
+                <th th:text="#{object.appliance.category}">Category</th>
+                <th th:text="#{object.appliance.model}">Model</th>
+                <th th:text="#{object.appliance.manufacturer}">Manufacturer</th>
+                <th th:text="#{object.appliance.powerType}">Power Type</th>
+                <th th:text="#{object.appliance.characteristic}">Characteristic</th>
+                <th th:text="#{object.appliance.description}">Description</th>
+                <th th:text="#{object.appliance.power}">Power</th>
+                <th th:text="#{object.appliance.price}">Price</th>
+                <th sec:authorize="isAuthenticated()">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="appliance: ${appliances}">
+                <td class="text-end" th:text="${appliance.id}">1</td>
+                <td th:text="${appliance.name}">Microwave</td>
+                <td class="text-end" th:text="${appliance.category}">Kitchen</td>
+                <td th:text="${appliance.model}">MW-2026</td>
+                <td class="text-end" th:text="${appliance.manufacturer.getName()}">Samsung</td>
+                <td th:text="${appliance.powerType}">Electric</td>
+                <td th:text="${appliance.characteristic}">Compact</td>
+                <td th:text="${appliance.description}">500W Microwave oven</td>
+                <td class="text-end" th:text="${appliance.power}">500W</td>
+                <td class="text-end" th:text="${appliance.price}">$120</td>
+                <td sec:authorize="isAuthenticated()">
+                    <div class="btn-group-form">
+                        <form
+                                sec:authorize="isAuthenticated()"
+                                th:action="@{/cart/add/{id}(id=${appliance.id})}"
+                                method="post">
+                            <button type="submit" class="btn btn-success btn-sm">
+                                Add to cart
+                            </button>
+                        </form>
+                        <a
+                                sec:authorize="hasAnyRole('ADMIN','EMPLOYEE')"
+                                th:href="@{/appliances/edit/{id}(id=${appliance.id})}"
+                                class="btn btn-primary btn-sm">Edit</a>
+                        <form th:action="@{/appliances/delete/{id}(id=${appliance.id})}" th:method="delete"
+                              sec:authorize="hasAnyRole('ADMIN','EMPLOYEE')"
+                              onsubmit="return confirm('Are you sure?')">
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
 
-            </td>
-        </tr>
-        </tbody>
-    </table>
-    <div th:replace="~{fragments :: pagination(${appliances})}"></div>
-    <a th:href="@{appliances/add}" class="btn btn-primary" th:text="#{appliance.btn.new}">New appliance</a>
+    <div class="my-3" th:replace="~{fragments :: pagination(${appliances})}"></div>
+
+
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
