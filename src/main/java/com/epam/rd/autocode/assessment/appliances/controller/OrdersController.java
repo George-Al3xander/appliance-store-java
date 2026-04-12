@@ -62,7 +62,7 @@ public class OrdersController {
             orders = orderService.getAllOrdersForClient(pageable, user.get());
         }
 
-        return new ModelAndView("orders", "orders", orders);
+        return new ModelAndView("order/orders", "orders", orders);
     }
 
     @PostMapping("/approve/{orderId}")
