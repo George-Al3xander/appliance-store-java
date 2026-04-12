@@ -1,4 +1,86 @@
 package com.epam.rd.autocode.assessment.appliances.service.impl;
 
-public class OrderServiceImpl {
+import com.epam.rd.autocode.assessment.appliances.dto.OrderRowDto;
+import com.epam.rd.autocode.assessment.appliances.dto.OrdersDto;
+import com.epam.rd.autocode.assessment.appliances.exception.EntityNotFound;
+import com.epam.rd.autocode.assessment.appliances.mapper.OrderRowMapper;
+import com.epam.rd.autocode.assessment.appliances.mapper.OrdersMapper;
+import com.epam.rd.autocode.assessment.appliances.model.Client;
+import com.epam.rd.autocode.assessment.appliances.model.Employee;
+import com.epam.rd.autocode.assessment.appliances.model.OrderRow;
+import com.epam.rd.autocode.assessment.appliances.model.Orders;
+import com.epam.rd.autocode.assessment.appliances.repository.OrdersRepository;
+import com.epam.rd.autocode.assessment.appliances.service.CartService;
+import com.epam.rd.autocode.assessment.appliances.service.OrderService;
+import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.stereotype.Service;
+
+import java.util.Set;
+import java.util.stream.Collectors;
+
+@Service
+@RequiredArgsConstructor
+public class OrderServiceImpl implements OrderService {
+
+    private final CartService cartService;
+    private final OrdersRepository ordersRepository;
+    private final OrderRowMapper orderRowMapper;
+    private final OrdersMapper ordersMapper;
+
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
+    @Override
+    public Page<OrdersDto> getAllOrders(Pageable pageable) {
+        Page<Orders> entities = ordersRepository.findAll(pageable);
+        System.out.println(entities);
+        return entities.map(ordersMapper::toDto);
+    }
+
+    @Override
+    public Page<OrdersDto> getAllOrdersForClient(Pageable pageable, Client client) {
+
+        return ordersRepository.findOrdersByClient(pageable, client)
+                .map(ordersMapper::toDto);
+    }
+
+
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
+    @Override
+    public void approveOrder(Long orderId, Employee employee) {
+        Orders orders = ordersRepository.findById(orderId)
+                .orElseThrow(() -> new EntityNotFound("order"));
+
+        orders.setApproved(true);
+        orders.setEmployee(employee);
+
+        ordersRepository.save(orders);
+    }
+
+    @Override
+    public OrdersDto getOrderById(Long orderId) {
+        Orders orders = ordersRepository
+                .findById(orderId).orElseThrow(() -> new EntityNotFound("order"));
+
+
+        return ordersMapper.toDto(orders);
+    }
+
+    @Transactional
+    @Override
+    public OrdersDto placeOrder(Long clientId) {
+        ordersRepository.placeOrder(clientId);
+        Orders order = ordersRepository.findTopByOrderByIdDesc();
+        Set<OrderRowDto> orderRowDtos = cartService.getCartAppliances();
+
+        Set<OrderRow> orderRows = orderRowDtos.stream()
+                .map(orderRowMapper::toEntity)
+                .collect(Collectors.toSet());
+
+        order.getOrderRowSet().addAll(orderRows);
+
+        return ordersMapper.toDto(ordersRepository.save(order));
+    }
 }
