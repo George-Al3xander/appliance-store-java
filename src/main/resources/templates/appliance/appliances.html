@@ -71,7 +71,7 @@
                 <td sec:authorize="isAuthenticated()">
                     <div class="btn-group-form">
                         <form
-                                sec:authorize="isAuthenticated()"
+                                sec:authorize="hasRole('CLIENT')"
                                 th:action="@{/cart/add/{id}(id=${appliance.id})}"
                                 method="post">
                             <button type="submit" class="btn btn-success btn-sm">
