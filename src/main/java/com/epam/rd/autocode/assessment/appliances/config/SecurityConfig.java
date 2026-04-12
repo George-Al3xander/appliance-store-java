@@ -32,6 +32,8 @@ public class SecurityConfig {
                                 "/clients/new",
                                 "/employees/new",
                                 "/login/**",
+                                "/",
+                                "/manufacturers",
                                 "/css/**",
                                 "/js/**")
                         .permitAll()
