@@ -1,77 +1,107 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <!-- Latest compiled and minified CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Orders</title>
 
-    <!-- Latest compiled JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link th:href="@{/styles/css/main.css}" rel="stylesheet"/>
-    <title>Title</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 </head>
 <body>
-<header>
-    <div th:insert="~{menunavy::navy}"></div>
-</header>
-<main>
-    <h1 th:text="#{orders.header.list}">Orders list</h1>
-    <table class="table table-hover">
-        <thead>
-        <tr class="table-dark">
-            <th>ID</th>
-            <th>Client</th>
-            <th>Employee</th>
-            <th>Approved</th>
-            <th>Amount</th>
-            <th>Operation</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="order: ${orders}">
-            <td><span class="float-end" th:text="${order.id}"/></td>
-            <td><span class="float-end" th:text="${order.client}"/></td>
-            <td><span class="float-end" th:text="${order.employee}"/></td>
-            <td>
-                <div th:if="${order.approved}">
-                    <a th:href="@{orders/}+${order.id}+@{/unapproved}">
-                      <span class="icon">
-                        <i class="fa fa-check"></i>
-                      </span>
 
-                    </a>
-                </div>
-                <!-- ELSE -->
-                <div th:unless="${order.approved}">
-                    <a th:href="@{orders/}+${order.id}+@{/approved}">
-                    <span class="icon">
-                          <i class="fa fa-minus"></i>
-                    </span>
+<div class="container mt-5">
 
-                    </a>
-                </div>
-            </td>
-            <td><span class="float-end" th:text="${order.getAmount}"/></td>
-            <td>
-                <div>
-                    <a th:href="@{orders/}+${order.id}+@{/delete}">
-                        <i class="fa fa-times"></i>
-                    </a>
-                </div>
-                <div>
-                    <a th:href="@{orders/}+${order.id}+@{/edit}">
-                        <i class="fa fa-edit"></i>
-                    </a>
-                </div>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Orders</h3>
 
-            </td>
-        </tr>
-        </tbody>
-    </table>
-    <a th:href="@{orders/add}" class="btn btn-primary" th:text="#{orders.btn.new}"></a>
-</main>
-<div th:insert="~{footer::footer}"></div>
+        <a href="/orders/create" class="btn btn-primary">
+            + New Order
+        </a>
+    </div>
+
+    <!-- Empty state -->
+    <div th:if="${#lists.isEmpty(orders)}" class="alert alert-info">
+        No orders found.
+    </div>
+
+    <!-- Orders table -->
+    <div th:if="${!#lists.isEmpty(orders)}" class="card shadow-sm">
+        <div class="card-body p-0">
+
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Client</th>
+                    <th>Employee</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="order : ${orders}">
+
+                    <!-- ID -->
+                    <td th:text="${order.id}">1</td>
+
+                    <!-- Client -->
+                    <td th:text="${order.client != null ? order.client.name : '—'}">
+                        Client
+                    </td>
+
+                    <!-- Employee (nullable) -->
+                    <td th:text="${order.employee != null ? order.employee.name : 'Not assigned'}"
+                        th:classappend="${order.employee == null} ? 'text-muted' : ''">
+                        Employee
+                    </td>
+
+                    <!-- Status -->
+                    <td>
+                        <span class="badge"
+                              th:classappend="${order.approved} ? 'bg-success' : 'bg-warning text-dark'"
+                              th:text="${order.approved} ? 'Approved' : 'Pending'">
+                        </span>
+                    </td>
+
+                    <!-- Actions -->
+                    <td class="text-end">
+
+                        <a th:href="@{/orders/{id}(id=${order.id})}"
+                           class="btn btn-sm btn-outline-primary">
+                            View
+                        </a>
+
+                        <form th:action="@{/orders/delete/{id}(id=${order.id})}"
+                              method="post"
+                              class="d-inline">
+                            <button class="btn btn-sm btn-outline-danger"
+                                    onclick="return confirm('Delete this order?')">
+                                Delete
+                            </button>
+                        </form>
+
+                        <form th:action="@{/orders/approve/{id}(id=${order.id})}"
+                              method="post"
+                              class="d-inline">
+                            <button class="btn btn-sm btn-outline-warn"
+                                    onclick="return confirm('Approve this order?')">
+                                Approve
+                            </button>
+                        </form>
+
+                    </td>
+
+                </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
 </body>
 </html>
