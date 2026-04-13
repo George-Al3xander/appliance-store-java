@@ -50,16 +50,18 @@
                 </thead>
                 <tbody>
 
-                <tr th:each="row, iterStat : ${order.orderRowSet}">
-                    <td th:text="${iterStat.index + 1}"></td>
+                <tr th:each="row, stat : ${order.orderRowSet}">
+                    <td th:text="${stat.index + 1}"></td>
 
                     <td th:text="${row.appliance.name}">Appliance</td>
 
                     <td th:text="${row.number}">1</td>
 
-                    <td th:text="${row.amount}">0.00</td>
+                    <td th:text="*{row.appliance.price}">
+                        0.00
+                    </td>
 
-                    <td th:text="${row.amount * row.number}">0.00</td>
+                    <td th:text="${row.amount}">0.00</td>
                 </tr>
 
                 </tbody>
@@ -73,6 +75,10 @@
                         Approve
                     </button>
                 </form>
+
+                <a th:href="@{/orders/edit/{id}(id=${order.id})}" class="btn btn-outline-info">
+                    Edit
+                </a>
 
                 <form th:action="@{/orders/delete/{id}(id=${order.id})}"
                       method="post"
