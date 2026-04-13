@@ -16,6 +16,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -79,6 +82,31 @@ public class OrderServiceImpl implements OrderService {
         order.getOrderRowSet().addAll(orderRows);
 
         return ordersMapper.toDto(ordersRepository.save(order));
+    }
+
+    @Override
+    public void updateOrder(Long orderId, OrdersDto ordersDto) {
+        Orders order = ordersRepository.findById(orderId)
+                .orElseThrow(() -> new EntityNotFound("client"));
+
+        order.setApproved(ordersDto.getApproved());
+
+        List<OrderRow> orderRows = new ArrayList<>();
+        for (OrderRow row : ordersDto.getOrderRowSet()) {
+
+            if (row.getNumber() == 0L) {
+                continue;
+            }
+
+            BigDecimal price = row.getAppliance().getPrice();
+            row.setAmount(price.multiply(BigDecimal.valueOf(row.getNumber())));
+            orderRows.add(row);
+        }
+
+        order.getOrderRowSet().clear();
+        order.getOrderRowSet().addAll(orderRows);
+
+        ordersRepository.save(order);
     }
 
     @Override

@@ -18,5 +18,7 @@ public interface OrderService {
 
     OrdersDto placeOrder(Long clientId);
 
+    void updateOrder(Long orderId, OrdersDto ordersDto);
+
     void deleteOrder(Long orderId, User user);
 }
