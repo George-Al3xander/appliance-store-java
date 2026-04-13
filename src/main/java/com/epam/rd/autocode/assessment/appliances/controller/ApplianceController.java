@@ -14,6 +14,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -46,6 +47,7 @@ public class ApplianceController {
         );
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @GetMapping("/appliances/add")
     public ModelAndView newAppliances() {
         return new ModelAndView(
@@ -55,6 +57,7 @@ public class ApplianceController {
         );
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @PostMapping("/appliances/new")
     public ModelAndView addNewAppliance(
             @Valid @ModelAttribute("applianceDto") ApplianceDto applianceDto,
@@ -69,6 +72,7 @@ public class ApplianceController {
         return new ModelAndView("appliance/newAppliance");
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @GetMapping("/appliances/edit/{applianceId}")
     public ModelAndView editAppliancePage(
             @PathVariable Long applianceId
@@ -82,6 +86,7 @@ public class ApplianceController {
         );
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @PostMapping("/appliances/edit")
     public ModelAndView editAppliance(
             @Valid @ModelAttribute("applianceDto") ApplianceDto applianceDto,
@@ -95,6 +100,7 @@ public class ApplianceController {
         return new ModelAndView("appliance/editAppliance");
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @PostMapping("/appliances/delete/{id}")
     public ModelAndView deleteAppliance(
             @PathVariable Long id,

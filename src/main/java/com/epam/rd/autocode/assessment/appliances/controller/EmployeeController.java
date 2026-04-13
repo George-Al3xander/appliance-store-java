@@ -10,6 +10,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
@@ -25,6 +26,7 @@ public class EmployeeController {
     private final EmployeeService employeeService;
     private final static String DTO_KEY = "userDto";
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @GetMapping
     public ModelAndView getEmployees(
             @PageableDefault(size = 20, sort = "id", direction = Sort.Direction.ASC)
@@ -39,6 +41,7 @@ public class EmployeeController {
         );
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @GetMapping("/add")
     public ModelAndView registerEmployeePage() {
         return new ModelAndView(
@@ -48,6 +51,7 @@ public class EmployeeController {
         );
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @PostMapping("/new")
     public ModelAndView addNewEmployee(
             @Validated({OnCreate.class, Default.class}) @ModelAttribute(DTO_KEY) EmployeeDto employeeDto,
@@ -62,6 +66,7 @@ public class EmployeeController {
         return new ModelAndView("employee/newEmployee");
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @GetMapping("/edit/{employeeId}")
     public ModelAndView editEmployeesPage(
             @PathVariable Long employeeId
@@ -75,6 +80,7 @@ public class EmployeeController {
         );
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @PostMapping("/edit")
     public ModelAndView editEmployee(
             @Valid @ModelAttribute(DTO_KEY) EmployeeDto employeeDto,
@@ -88,6 +94,7 @@ public class EmployeeController {
         return new ModelAndView("employee/editEmployee");
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @PostMapping("/delete/{id}")
     public ModelAndView deleteEmployee(
             @PathVariable Long id

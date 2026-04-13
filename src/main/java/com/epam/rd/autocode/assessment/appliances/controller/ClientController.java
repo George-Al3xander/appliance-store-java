@@ -10,6 +10,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
@@ -25,6 +26,7 @@ public class ClientController {
     private final ClientService clientService;
     private final static String DTO_KEY = "userDto";
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @GetMapping
     public ModelAndView getClients(
             @PageableDefault(size = 20, sort = "id", direction = Sort.Direction.ASC)
@@ -39,6 +41,7 @@ public class ClientController {
         );
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @GetMapping("/add")
     public ModelAndView newClientPage() {
         return new ModelAndView(
@@ -48,6 +51,7 @@ public class ClientController {
         );
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @PostMapping("/new")
     public ModelAndView addNewClient(
             @Validated({OnCreate.class, Default.class}) @ModelAttribute(DTO_KEY) ClientDto clientDto,
@@ -62,6 +66,7 @@ public class ClientController {
         return new ModelAndView("client/newClient");
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @GetMapping("/edit/{clientId}")
     public ModelAndView editClientsPage(
             @PathVariable Long clientId
@@ -75,6 +80,7 @@ public class ClientController {
         );
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @PostMapping("/edit")
     public ModelAndView editClient(
             @Valid @ModelAttribute(DTO_KEY) ClientDto clientDto,
@@ -88,6 +94,7 @@ public class ClientController {
         return new ModelAndView("client/editClient");
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @PostMapping("/delete/{id}")
     public ModelAndView deleteClient(
             @PathVariable Long id

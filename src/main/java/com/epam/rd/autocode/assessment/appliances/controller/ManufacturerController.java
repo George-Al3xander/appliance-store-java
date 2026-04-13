@@ -9,6 +9,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
@@ -37,6 +38,7 @@ public class ManufacturerController {
         );
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @GetMapping("/add")
     public ModelAndView newManufacturers() {
         return new ModelAndView(
@@ -46,6 +48,7 @@ public class ManufacturerController {
         );
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @PostMapping("/new")
     public ModelAndView addNewManufacturer(
             @Valid @ModelAttribute("manufacturerDto") ManufacturerDto manufacturerDto,
@@ -60,6 +63,7 @@ public class ManufacturerController {
         return new ModelAndView("manufacture/newManufacturer");
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @GetMapping("/edit/{manufacturerId}")
     public ModelAndView editManufacturerPage(
             @PathVariable Long manufacturerId
@@ -73,6 +77,7 @@ public class ManufacturerController {
         );
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @PostMapping("/edit")
     public ModelAndView editManufacturer(
             @Valid @ModelAttribute("manufacturerDto") ManufacturerDto manufacturerDto,
@@ -86,6 +91,7 @@ public class ManufacturerController {
         return new ModelAndView("manufacture/editManufacturer");
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @PostMapping("/delete/{id}")
     public ModelAndView deleteManufacturer(
             @PathVariable Long id,

@@ -1,8 +1,8 @@
 package com.epam.rd.autocode.assessment.appliances.controller;
 
-import com.epam.rd.autocode.assessment.appliances.mapper.ApplianceMapper;
 import com.epam.rd.autocode.assessment.appliances.service.CartService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
@@ -12,8 +12,8 @@ import org.springframework.web.servlet.ModelAndView;
 @RequiredArgsConstructor
 public class CartController {
     private final CartService cartService;
-    private final ApplianceMapper applianceMapper;
 
+    @PreAuthorize("hasRole('CLIENT')")
     @GetMapping
     public ModelAndView getCart() {
         return new ModelAndView(
@@ -23,6 +23,7 @@ public class CartController {
         );
     }
 
+    @PreAuthorize("hasRole('CLIENT')")
     @PostMapping("/add/{applianceId}")
     public ModelAndView addApplianceToCart(
             @PathVariable Long applianceId,
@@ -33,6 +34,7 @@ public class CartController {
         return createCartView(cartPage);
     }
 
+    @PreAuthorize("hasRole('CLIENT')")
     @PostMapping("/remove/{applianceId}")
     public ModelAndView removeApplianceFromCart(
             @PathVariable Long applianceId,

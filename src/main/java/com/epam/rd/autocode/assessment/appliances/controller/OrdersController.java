@@ -13,6 +13,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
@@ -32,6 +33,7 @@ public class OrdersController {
     private final EmployeeRepository employeeRepository;
     private final ClientRepository clientRepository;
 
+    @PreAuthorize("hasRole('CLIENT')")
     @PostMapping
     public ModelAndView placeOrder(
             Principal principal
@@ -46,6 +48,7 @@ public class OrdersController {
         return new ModelAndView("redirect:/orders");
     }
 
+    @PreAuthorize("isAuthenticated()")
     @GetMapping
     public ModelAndView getOrders(
             Pageable pageable,
@@ -65,6 +68,7 @@ public class OrdersController {
         return new ModelAndView("order/orders", "orders", orders);
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @PostMapping("/approve/{orderId}")
     public ModelAndView approveOrder(
             @PathVariable Long orderId,
@@ -77,15 +81,18 @@ public class OrdersController {
         return new ModelAndView("redirect:/orders");
     }
 
+    @PreAuthorize("isAuthenticated()")
     @GetMapping("/{orderId}")
     public ModelAndView getOrderDetails(
             @PathVariable Long orderId
     ) {
+        //TODO: add client verification
         OrdersDto order = orderService.getOrderById(orderId);
 
         return new ModelAndView("order/order", "order", order);
     }
 
+    @PreAuthorize("isAuthenticated()")
     @PostMapping("/delete/{orderId}")
     public ModelAndView deleteOrder(
             @PathVariable Long orderId,
@@ -95,15 +102,18 @@ public class OrdersController {
         User currentUser = userRepository.findByEmail(email);
 
         orderService.deleteOrder(orderId, currentUser);
+        //TODO: add client verification
 
         return new ModelAndView("redirect:/orders");
     }
 
+    @PreAuthorize("isAuthenticated()")
     @GetMapping("/edit/{orderId}")
     public ModelAndView editOrderPage(
             @PathVariable Long orderId,
             Principal principal
     ) {
+        //TODO: add client verification
 
         OrdersDto order = orderService.getOrderById(orderId);
         String email = principal.getName();
@@ -119,12 +129,14 @@ public class OrdersController {
         return modelAndView;
     }
 
+    @PreAuthorize("isAuthenticated()")
     @PostMapping("/edit/{orderId}")
     public ModelAndView editOrder(
             @PathVariable Long orderId,
             @Valid @ModelAttribute("order") OrdersDto ordersDto,
             BindingResult result
     ) {
+        //TODO: add client verification
 
         if (!result.hasErrors()) {
             orderService.updateOrder(orderId, ordersDto);
@@ -135,6 +147,4 @@ public class OrdersController {
 
 
     }
-
-
 }
