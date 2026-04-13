@@ -2,21 +2,68 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <!-- Latest compiled and minified CSS -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Client</title>
+
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Latest compiled JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <title>New client</title>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 500px;
+            margin-top: 50px;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-links {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .form-links a {
+            margin: 0 10px;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
+
 <div th:insert="~{menunavy::navy}"></div>
-<h1 th:text="#{client.btn.new}"></h1>
-<div>
+
+<div class="container">
+    <h1 th:text="#{client.btn.new}">New Client</h1>
+
     <div th:replace="auth/fragments :: userForm(@{/clients/new},${userDto},${true},${true} )">
         Client form
     </div>
+
+    <div class="form-links">
+        <p>
+            Already have an account?
+            <a th:href="@{/login}" class="link-primary">Log in</a>
+        </p>
+        <p>
+            Are you an employee?
+            <a th:href="@{/employee/new}" class="link-success">Register as employee</a>
+        </p>
+    </div>
 </div>
+
 <div th:insert="~{footer::footer}"></div>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>
