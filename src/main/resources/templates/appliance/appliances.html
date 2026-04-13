@@ -38,21 +38,11 @@
     <h1 class="mb-4 text-center" th:text="#{appliance.header.list}">Appliances List</h1>
     <a sec:authorize="hasAnyRole('ADMIN','EMPLOYEE')" th:href="@{appliances/add}" class="btn btn-success"
        th:text="#{appliance.btn.new}">New Appliance</a>
-
     <div class="table-responsive">
         <table class="table table-hover table-bordered align-middle">
             <thead class="table-dark">
             <tr>
-                <th th:text="#{object.appliance.id}">ID</th>
-                <th th:text="#{object.appliance.name}">Name</th>
-                <th th:text="#{object.appliance.category}">Category</th>
-                <th th:text="#{object.appliance.model}">Model</th>
-                <th th:text="#{object.appliance.manufacturer}">Manufacturer</th>
-                <th th:text="#{object.appliance.powerType}">Power Type</th>
-                <th th:text="#{object.appliance.characteristic}">Characteristic</th>
-                <th th:text="#{object.appliance.description}">Description</th>
-                <th th:text="#{object.appliance.power}">Power</th>
-                <th th:text="#{object.appliance.price}">Price</th>
+                <th th:replace="fragments::sortingHeaders('/',${appliances}, ${applianceHeaders})"></th>
                 <th sec:authorize="isAuthenticated()">Actions</th>
             </tr>
             </thead>
@@ -62,7 +52,7 @@
                 <td th:text="${appliance.name}">Microwave</td>
                 <td class="text-end" th:text="${appliance.category}">Kitchen</td>
                 <td th:text="${appliance.model}">MW-2026</td>
-                <td class="text-end" th:text="${appliance.manufacturer.getName()}">Samsung</td>
+                <td class="text-end" th:text="${appliance.manufacturer.name}">Samsung</td>
                 <td th:text="${appliance.powerType}">Electric</td>
                 <td th:text="${appliance.characteristic}">Compact</td>
                 <td th:text="${appliance.description}">500W Microwave oven</td>
@@ -94,9 +84,7 @@
         </table>
     </div>
 
-    <div class="my-3" th:replace="~{fragments :: pagination(${appliances})}"></div>
-
-
+    <div class="my-3" th:replace="~{fragments :: pagination('/',${appliances})}"></div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

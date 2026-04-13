@@ -1,22 +1,29 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
-<nav th:fragment="pagination(entityPage)" aria-label="Pagination">
+<nav th:fragment="pagination(baseUrl, entityPage)" aria-label="Pagination">
     <ul class="pagination ml-auto">
         <li th:each="pageNumber : ${@paginationHelper.pageNumbers(entityPage)}"
             th:classappend="${@paginationHelper.applyActiveStyles(entityPage.number, pageNumber)}"
             class="page-item">
-
-            <a th:href="@{/(
-                    page=${pageNumber - 1},
-                    size=${entityPage.size},
-                    sort=${@paginationHelper.formatSort(entityPage.sort)}
-                   )}"
+            <a th:href="@{${baseUrl}(
+                        page=${pageNumber - 1},
+                        size=${entityPage.size},
+                        sort=${@paginationHelper.formatSort(entityPage.sort)}
+                     )}"
                th:text="${pageNumber}"
                class="page-link">1</a>
         </li>
     </ul>
 </nav>
+
+<th th:fragment="sortingHeaders(baseUrl, entityPage, headers)" th:each="header : ${headers}">
+    <a th:href="@{${baseUrl}(
+                    page=${entityPage.number},
+                    size=${entityPage.size},
+                    sort=${@paginationHelper.toggleSort(entityPage.sort,header)}
+                   )}" th:text="${header}"></a>
+</th>
 
 </body>
 </html>

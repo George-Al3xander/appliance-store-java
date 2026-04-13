@@ -127,7 +127,7 @@ public class ApplianceController {
         return List.of(PowerType.ACCUMULATOR, PowerType.AC110, PowerType.AC220);
     }
 
-    @ModelAttribute
+    @ModelAttribute("applianceHeaders")
     public List<String> applianceHeaders() {
         return List.of(
                 "id",
