@@ -14,6 +14,8 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
+import java.util.List;
+
 @Controller
 @RequestMapping("/manufacturers")
 @RequiredArgsConstructor
@@ -92,10 +94,15 @@ public class ManufacturerController {
         manufacturerService.deleteManufacturer(id);
 
         return new ModelAndView(
-                "redirect:/?page=" + (pageable.getPageNumber() + 1) +
+                "redirect:/manufacturers?page=" + (pageable.getPageNumber() + 1) +
                         "&size=" + pageable.getPageSize() +
                         "&sort=" + paginationHelper.formatSort(pageable.getSort())
         );
+    }
+
+    @ModelAttribute("manufacturerHeaders")
+    public List<String> getManufacturerHeader() {
+        return List.of("id", "name");
     }
 
 }
