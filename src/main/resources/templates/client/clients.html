@@ -10,40 +10,59 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link th:href="@{/styles/css/main.css}" rel="stylesheet"/>
     <title>Clients list</title>
+
+    <style>
+        h1 {
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-group-form {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .table td, .table th {
+            vertical-align: middle;
+        }
+    </style>
 </head>
 <body>
 <div th:insert="~{menunavy::navy}"></div>
-<h1 th:text="#{client.header.list}"></h1>
-<table class="table table-hover">
-    <thead>
-    <tr class="table-dark">
-        <th th:text="#{object.user.id}"></th>
-        <th th:text="#{object.user.name}"></th>
-        <th th:text="#{object.user.email}"></th>
-        <th th:text="#{object.client.card}"></th>
-        <th>Actions</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="client: ${clients}">
-        <td th:text="${client.id}"/>
-        <td th:text="${client.name}"/>
-        <td th:text="${client.email}"/>
-        <td th:text="${client.card}"/>
-        <td>
-            <a th:href="@{/clients/edit/{id}(id=${client.id})}" class="btn btn-primary">Edit</a>
-            <form th:action="@{/clients/delete/{id}(id=${client.id})}" th:method="delete">
-                <button type="submit" class="btn btn-danger"
-                        onclick="return confirm('Are you sure?')">Delete
-                </button>
-            </form>
+<div class="container">
+    <h1 th:text="#{client.header.list}"></h1>
+    <a th:href="@{clients/add}" class="btn btn-primary" th:text="#{client.btn.new}">New client</a>
+    <div>
+        <table class="table table-hover">
+            <thead>
+            <tr class="table-dark">
+                <th th:replace="fragments::sortingHeaders('/clients',${clients}, ${clientHeaders})"></th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="client: ${clients}">
+                <td th:text="${client.id}"/>
+                <td th:text="${client.name}"/>
+                <td th:text="${client.email}"/>
+                <td th:text="${client.card}"/>
+                <td>
+                    <div class="btn-group-form">
+                        <a th:href="@{/clients/edit/{id}(id=${client.id})}" class="btn btn-primary">Edit</a>
+                        <form th:action="@{/clients/delete/{id}(id=${client.id})}" th:method="delete">
+                            <button type="submit" class="btn btn-danger"
+                                    onclick="return confirm('Are you sure?')">Delete
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
 
-        </td>
-    </tr>
-
-    </tbody>
-</table>
-<a th:href="@{clients/add}" class="btn btn-primary" th:text="#{client.btn.new}">New client</a>
+            </tbody>
+        </table>
+    </div>
+    <div class="my-3" th:replace="~{fragments :: pagination('/clients',${clients})}"></div>
+</div>
 <div th:insert="~{footer::footer}"></div>
 </body>
 </html>

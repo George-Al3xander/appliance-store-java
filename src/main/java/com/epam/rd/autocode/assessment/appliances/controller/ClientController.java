@@ -16,6 +16,8 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
+import java.util.List;
+
 @Controller
 @RequestMapping("/clients")
 @RequiredArgsConstructor
@@ -93,6 +95,11 @@ public class ClientController {
         clientService.deleteClient(id);
 
         return new ModelAndView("redirect:/clients");
+    }
+
+    @ModelAttribute("clientHeaders")
+    public List<String> clientHeaders() {
+        return List.of("id", "name", "email", "card");
     }
 }
 
