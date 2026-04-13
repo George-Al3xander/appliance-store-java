@@ -5,10 +5,7 @@ import com.epam.rd.autocode.assessment.appliances.dto.OrdersDto;
 import com.epam.rd.autocode.assessment.appliances.exception.EntityNotFound;
 import com.epam.rd.autocode.assessment.appliances.mapper.OrderRowMapper;
 import com.epam.rd.autocode.assessment.appliances.mapper.OrdersMapper;
-import com.epam.rd.autocode.assessment.appliances.model.Client;
-import com.epam.rd.autocode.assessment.appliances.model.Employee;
-import com.epam.rd.autocode.assessment.appliances.model.OrderRow;
-import com.epam.rd.autocode.assessment.appliances.model.Orders;
+import com.epam.rd.autocode.assessment.appliances.model.*;
 import com.epam.rd.autocode.assessment.appliances.repository.OrdersRepository;
 import com.epam.rd.autocode.assessment.appliances.service.CartService;
 import com.epam.rd.autocode.assessment.appliances.service.OrderService;
@@ -82,5 +79,18 @@ public class OrderServiceImpl implements OrderService {
         order.getOrderRowSet().addAll(orderRows);
 
         return ordersMapper.toDto(ordersRepository.save(order));
+    }
+
+    @Override
+    public void deleteOrder(Long orderId, User user) {
+        Orders order = ordersRepository.findById(orderId)
+                .orElseThrow(() -> new EntityNotFound("order"));
+
+        if (
+                order.getClient().getId().equals(user.getId()) ||
+                        !user.getRole().getName().equals("CLIENT")
+        ) {
+            ordersRepository.deleteById(orderId);
+        }
     }
 }
