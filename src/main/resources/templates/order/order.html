@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title>Order Details</title>
@@ -12,7 +12,6 @@
 
 <div class="container mt-5">
 
-    <!-- Order Header -->
     <div class="card shadow-sm">
         <div class="card-header bg-primary text-white">
             <h4>Order #<span th:text="${order.id}"></span></h4>
@@ -20,7 +19,6 @@
 
         <div class="card-body">
 
-            <!-- Basic Info -->
             <div class="row mb-3">
                 <div class="col-md-4">
                     <strong>Client:</strong>
@@ -38,7 +36,6 @@
                 </div>
             </div>
 
-            <!-- Order Rows Table -->
             <h5 class="mb-3">Order Items</h5>
 
             <table class="table table-bordered table-hover">
@@ -68,22 +65,21 @@
                 </tbody>
             </table>
 
-            <!--            &lt;!&ndash; Total Sum &ndash;&gt;-->
-            <!--            <div class="text-end">-->
-            <!--                <h5>-->
-            <!--                    Total:-->
-            <!--                    <span th:text=""></span>-->
-            <!--                </h5>-->
-            <!--            </div>-->
-
-            <!-- Actions -->
             <div class="mt-4 d-flex justify-content-between">
-                <a href="/orders" class="btn btn-secondary">Back</a>
-
-                <form th:action="@{/orders/approve/{id}(id=${order.id})}" method="post">
+                <form th:action="@{/orders/approve/{id}(id=${order.id})}" method="post"
+                      sec:authorize="hasAnyRole('ADMIN','EMPLOYEE')">
                     <button class="btn btn-success"
                             th:if="${!order.approved}">
                         Approve
+                    </button>
+                </form>
+
+                <form th:action="@{/orders/delete/{id}(id=${order.id})}"
+                      method="post"
+                >
+                    <button class="btn btn-outline-danger"
+                            onclick="return confirm('Delete this order?')">
+                        Delete
                     </button>
                 </form>
             </div>

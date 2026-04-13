@@ -41,9 +41,12 @@ public class OrdersController {
     ) {
         String email = principal.getName();
         User currentUser = userRepository.findByEmail(email);
+
         orderService.placeOrder(currentUser.getId());
+
         cartService.clearCart();
-        return new ModelAndView("redirect:/");
+
+        return new ModelAndView("redirect:/orders");
     }
 
     @GetMapping
@@ -84,6 +87,19 @@ public class OrdersController {
         OrdersDto order = orderService.getOrderById(orderId);
 
         return new ModelAndView("order/order", "order", order);
+    }
+
+    @PostMapping("/delete/{orderId}")
+    public ModelAndView deleteOrder(
+            @PathVariable Long orderId,
+            Principal principal
+    ) {
+        String email = principal.getName();
+        User currentUser = userRepository.findByEmail(email);
+
+        orderService.deleteOrder(orderId, currentUser);
+
+        return new ModelAndView("redirect:/orders");
     }
 
 
