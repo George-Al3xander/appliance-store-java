@@ -6,18 +6,16 @@ import com.epam.rd.autocode.assessment.appliances.model.Employee;
 import com.epam.rd.autocode.assessment.appliances.model.User;
 import com.epam.rd.autocode.assessment.appliances.repository.ClientRepository;
 import com.epam.rd.autocode.assessment.appliances.repository.EmployeeRepository;
-import com.epam.rd.autocode.assessment.appliances.repository.OrdersRepository;
 import com.epam.rd.autocode.assessment.appliances.repository.UserRepository;
 import com.epam.rd.autocode.assessment.appliances.service.CartService;
 import com.epam.rd.autocode.assessment.appliances.service.OrderService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.security.Principal;
@@ -31,7 +29,6 @@ public class OrdersController {
     private final UserRepository userRepository;
     private final OrderService orderService;
     private final CartService cartService;
-    private final OrdersRepository ordersRepository;
     private final EmployeeRepository employeeRepository;
     private final ClientRepository clientRepository;
 
@@ -100,6 +97,43 @@ public class OrdersController {
         orderService.deleteOrder(orderId, currentUser);
 
         return new ModelAndView("redirect:/orders");
+    }
+
+    @GetMapping("/edit/{orderId}")
+    public ModelAndView editOrderPage(
+            @PathVariable Long orderId,
+            Principal principal
+    ) {
+
+        OrdersDto order = orderService.getOrderById(orderId);
+        String email = principal.getName();
+        User currentUser = userRepository.findByEmail(email);
+
+        boolean isEditingAllowed = order.getApproved() && currentUser.getRole().getName().equals("CLIENT");
+
+        ModelAndView modelAndView = new ModelAndView("order/editOrder");
+
+        modelAndView.addObject("order", order);
+        modelAndView.addObject("isLocked", isEditingAllowed);
+
+        return modelAndView;
+    }
+
+    @PostMapping("/edit/{orderId}")
+    public ModelAndView editOrder(
+            @PathVariable Long orderId,
+            @Valid @ModelAttribute("order") OrdersDto ordersDto,
+            BindingResult result
+    ) {
+
+        if (!result.hasErrors()) {
+            orderService.updateOrder(orderId, ordersDto);
+            return new ModelAndView("redirect:/orders/" + orderId);
+        }
+
+        return new ModelAndView("order/editOrder", "order", ordersDto);
+
+
     }
 
 

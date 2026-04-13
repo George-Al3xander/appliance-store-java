@@ -72,6 +72,10 @@
                             </button>
                         </form>
 
+                        <a th:href="@{/orders/edit/{id}(id=${order.id})}" class="btn btn-sm btn-outline-info">
+                            Edit
+                        </a>
+
                         <form th:action="@{/orders/delete/{id}(id=${order.id})}"
                               method="post"
                               class="d-inline">
