@@ -38,4 +38,25 @@ public class PaginationHelper {
         return isActivePage(currentPage, buttonPage) ? "disabled" : "";
 
     }
+
+    public String toggleSort(Sort currentSort, String newProperty) {
+        if (newProperty == null || newProperty.isEmpty()) {
+            return "";
+        }
+
+        if (currentSort == null || currentSort.isEmpty()) {
+            return newProperty + ",ASC";
+        }
+
+        Sort.Order currentOrder = currentSort.iterator().next();
+
+        if (currentOrder.getProperty().equals(newProperty)) {
+            Sort.Direction newDirection = currentOrder.getDirection() == Sort.Direction.ASC
+                    ? Sort.Direction.DESC
+                    : Sort.Direction.ASC;
+            return newProperty + "," + newDirection;
+        } else {
+            return newProperty + ",ASC";
+        }
+    }
 }
