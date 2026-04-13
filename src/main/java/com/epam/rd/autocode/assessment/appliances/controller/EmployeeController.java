@@ -16,6 +16,8 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
+import java.util.List;
+
 @Controller
 @RequestMapping("/employees")
 @RequiredArgsConstructor
@@ -93,6 +95,11 @@ public class EmployeeController {
         employeeService.deleteEmployee(id);
 
         return new ModelAndView("redirect:/employees");
+    }
+
+    @ModelAttribute("employeeHeaders")
+    public List<String> employeeHeaders() {
+        return List.of("id", "name", "email", "department");
     }
 }
 
