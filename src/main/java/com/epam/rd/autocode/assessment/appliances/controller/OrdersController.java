@@ -14,6 +14,8 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
@@ -21,6 +23,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.security.Principal;
+import java.util.List;
 import java.util.Optional;
 
 @Controller
@@ -52,6 +55,7 @@ public class OrdersController {
     @PreAuthorize("isAuthenticated()")
     @GetMapping
     public ModelAndView getOrders(
+            @PageableDefault(size = 20, sort = "id", direction = Sort.Direction.ASC)
             Pageable pageable,
             Principal principal
     ) {
@@ -159,5 +163,10 @@ public class OrdersController {
     private User getCurrentUserFromPrincipal(Principal principal) {
         String email = principal.getName();
         return userRepository.findByEmail(email);
+    }
+
+    @ModelAttribute("orderHeaders")
+    public List<String> orderHeaders() {
+        return List.of("id", "client", "employee", "status");
     }
 }
