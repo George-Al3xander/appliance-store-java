@@ -21,4 +21,6 @@ public interface OrderService {
     void updateOrder(Long orderId, OrdersDto ordersDto);
 
     void deleteOrder(Long orderId, User user);
+
+    boolean verifyUserAccess(Long orderId, User user);
 }

@@ -1,6 +1,7 @@
 package com.epam.rd.autocode.assessment.appliances.controller;
 
 import com.epam.rd.autocode.assessment.appliances.dto.OrdersDto;
+import com.epam.rd.autocode.assessment.appliances.exception.EntityNotFound;
 import com.epam.rd.autocode.assessment.appliances.model.Client;
 import com.epam.rd.autocode.assessment.appliances.model.Employee;
 import com.epam.rd.autocode.assessment.appliances.model.User;
@@ -84,9 +85,12 @@ public class OrdersController {
     @PreAuthorize("isAuthenticated()")
     @GetMapping("/{orderId}")
     public ModelAndView getOrderDetails(
-            @PathVariable Long orderId
+            @PathVariable Long orderId,
+            Principal principal
     ) {
-        //TODO: add client verification
+        User currentUser = getCurrentUserFromPrincipal(principal);
+        verifyUserAndDenyAccess(orderId, currentUser);
+
         OrdersDto order = orderService.getOrderById(orderId);
 
         return new ModelAndView("order/order", "order", order);
@@ -98,11 +102,10 @@ public class OrdersController {
             @PathVariable Long orderId,
             Principal principal
     ) {
-        String email = principal.getName();
-        User currentUser = userRepository.findByEmail(email);
+        User currentUser = getCurrentUserFromPrincipal(principal);
+        verifyUserAndDenyAccess(orderId, currentUser);
 
         orderService.deleteOrder(orderId, currentUser);
-        //TODO: add client verification
 
         return new ModelAndView("redirect:/orders");
     }
@@ -113,11 +116,10 @@ public class OrdersController {
             @PathVariable Long orderId,
             Principal principal
     ) {
-        //TODO: add client verification
+        User currentUser = getCurrentUserFromPrincipal(principal);
+        verifyUserAndDenyAccess(orderId, currentUser);
 
         OrdersDto order = orderService.getOrderById(orderId);
-        String email = principal.getName();
-        User currentUser = userRepository.findByEmail(email);
 
         boolean isEditingAllowed = order.getApproved() && currentUser.getRole().getName().equals("CLIENT");
 
@@ -133,10 +135,12 @@ public class OrdersController {
     @PostMapping("/edit/{orderId}")
     public ModelAndView editOrder(
             @PathVariable Long orderId,
+            Principal principal,
             @Valid @ModelAttribute("order") OrdersDto ordersDto,
             BindingResult result
     ) {
-        //TODO: add client verification
+        User currentUser = getCurrentUserFromPrincipal(principal);
+        verifyUserAndDenyAccess(orderId, currentUser);
 
         if (!result.hasErrors()) {
             orderService.updateOrder(orderId, ordersDto);
@@ -144,7 +148,16 @@ public class OrdersController {
         }
 
         return new ModelAndView("order/editOrder", "order", ordersDto);
+    }
 
+    private void verifyUserAndDenyAccess(Long orderId, User user) {
+        if (!orderService.verifyUserAccess(orderId, user)) {
+            throw new EntityNotFound("order");
+        }
+    }
 
+    private User getCurrentUserFromPrincipal(Principal principal) {
+        String email = principal.getName();
+        return userRepository.findByEmail(email);
     }
 }

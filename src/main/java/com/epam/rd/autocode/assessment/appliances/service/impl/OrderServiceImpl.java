@@ -111,14 +111,17 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public void deleteOrder(Long orderId, User user) {
+        if (verifyUserAccess(orderId, user)) {
+            ordersRepository.deleteById(orderId);
+        }
+    }
+
+    @Override
+    public boolean verifyUserAccess(Long orderId, User user) {
         Orders order = ordersRepository.findById(orderId)
                 .orElseThrow(() -> new EntityNotFound("order"));
 
-        if (
-                order.getClient().getId().equals(user.getId()) ||
-                        !user.getRole().getName().equals("CLIENT")
-        ) {
-            ordersRepository.deleteById(orderId);
-        }
+        return order.getClient().getId().equals(user.getId()) ||
+                !user.getRole().getName().equals("CLIENT");
     }
 }
