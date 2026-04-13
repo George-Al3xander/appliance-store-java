@@ -9,8 +9,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -26,7 +26,7 @@ public class OrdersDto {
 
     @NotNull
     @Size(min = 1)
-    private Set<@NotNull OrderRow> orderRowSet = new HashSet<>();
+    private List<@NotNull OrderRow> orderRowSet = new ArrayList<>();
 
     @NotNull
     private Boolean approved;
