@@ -86,7 +86,21 @@
             </table>
 
         </div>
+
+
     </div>
+    <form th:if="${!#lists.isEmpty(orderRows)}"
+          th:action="@{/orders}"
+          method="post"
+          class="text-end mt-4">
+
+        <button type="submit"
+                class="btn btn-lg btn-success px-4 shadow-sm"
+                th:text="#{order.btn.new}">
+            Place order
+        </button>
+
+    </form>
 </div>
 
 <div th:insert="~{footer::footer}"></div>

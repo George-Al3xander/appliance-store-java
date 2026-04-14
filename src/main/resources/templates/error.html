@@ -29,8 +29,17 @@
         </h1>
 
         <p class="card-text text-secondary mb-4"
-           th:text="${message != null ? message : #{error.generic.message}}">
-            Oops! An unexpected error occurred.
+
+        >
+
+            <span th:if="message" th:text="${message}">
+                Oops! An unexpected error occurred.
+            </span>
+            <span th:if="!message" th:text="#{error.generic.message}">
+                Oops! An unexpected error occurred.
+            </span>
+
+
         </p>
 
         <a th:href="@{/}"
