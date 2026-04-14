@@ -1,6 +1,5 @@
 package com.epam.rd.autocode.assessment.appliances.service.impl;
 
-
 import com.epam.rd.autocode.assessment.appliances.dto.ManufacturerDto;
 import com.epam.rd.autocode.assessment.appliances.exception.EntityNotFound;
 import com.epam.rd.autocode.assessment.appliances.mapper.ManufacturerMapper;
@@ -9,6 +8,7 @@ import com.epam.rd.autocode.assessment.appliances.repository.ManufacturerReposit
 import com.epam.rd.autocode.assessment.appliances.service.ManufacturerService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -19,6 +19,7 @@ import org.springframework.stereotype.Service;
 @Transactional
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class ManufacturerServiceImpl implements ManufacturerService {
 
     private final ManufacturerRepository manufacturerRepository;
@@ -57,6 +58,8 @@ public class ManufacturerServiceImpl implements ManufacturerService {
         manufacturer.setId(id);
         Manufacturer updated = manufacturerRepository.save(manufacturer);
 
+        log.info("Updated manufacturer with id: {}", id);
+
         return manufacturerMapper.toDto(updated);
     }
 
@@ -66,6 +69,9 @@ public class ManufacturerServiceImpl implements ManufacturerService {
         Manufacturer manufacturer = manufacturerMapper.toEntity(dto);
 
         Manufacturer saved = manufacturerRepository.save(manufacturer);
+
+        log.info("Created manufacturer with id: {}", saved.getId());
+
         return manufacturerMapper.toDto(saved);
     }
 
@@ -76,5 +82,7 @@ public class ManufacturerServiceImpl implements ManufacturerService {
             throw new EntityNotFound("manufacturer");
         }
         manufacturerRepository.deleteById(id);
+
+        log.info("Deleted manufacturer with id: {}", id);
     }
 }

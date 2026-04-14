@@ -9,6 +9,7 @@ import com.epam.rd.autocode.assessment.appliances.repository.RoleRepository;
 import com.epam.rd.autocode.assessment.appliances.service.EmployeeService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -20,6 +21,7 @@ import org.springframework.stereotype.Service;
 @Transactional
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class EmployeeServiceImpl implements EmployeeService {
 
     private final EmployeeRepository employeeRepository;
@@ -58,6 +60,9 @@ public class EmployeeServiceImpl implements EmployeeService {
         employee.setRole(roleRepository.findByName("EMPLOYEE"));
 
         Employee saved = employeeRepository.save(employee);
+
+        log.info("Created employee with id: {}", saved.getId());
+
         return employeeMapper.toDto(saved);
     }
 
@@ -73,6 +78,8 @@ public class EmployeeServiceImpl implements EmployeeService {
 
         Employee updated = employeeRepository.save(employee);
 
+        log.info("Updated employee with id: {}", id);
+
         return employeeMapper.toDto(updated);
     }
 
@@ -83,5 +90,7 @@ public class EmployeeServiceImpl implements EmployeeService {
             throw new EntityNotFound("employee");
         }
         employeeRepository.deleteById(id);
+
+        log.info("Deleted employee with id: {}", id);
     }
 }

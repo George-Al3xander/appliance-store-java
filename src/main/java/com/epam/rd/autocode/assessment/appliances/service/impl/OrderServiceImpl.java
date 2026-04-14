@@ -11,6 +11,7 @@ import com.epam.rd.autocode.assessment.appliances.service.CartService;
 import com.epam.rd.autocode.assessment.appliances.service.OrderService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -24,6 +25,7 @@ import java.util.stream.Collectors;
 
 @Service("orderService")
 @RequiredArgsConstructor
+@Slf4j
 public class OrderServiceImpl implements OrderService {
 
     private final CartService cartService;
@@ -35,17 +37,14 @@ public class OrderServiceImpl implements OrderService {
     @Override
     public Page<OrdersDto> getAllOrders(Pageable pageable) {
         Page<Orders> entities = ordersRepository.findAll(pageable);
-        System.out.println(entities);
         return entities.map(ordersMapper::toDto);
     }
 
     @Override
     public Page<OrdersDto> getAllOrdersForClient(Pageable pageable, Client client) {
-
         return ordersRepository.findOrdersByClient(pageable, client)
                 .map(ordersMapper::toDto);
     }
-
 
     @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @Override
@@ -57,13 +56,14 @@ public class OrderServiceImpl implements OrderService {
         orders.setEmployee(employee);
 
         ordersRepository.save(orders);
+
+        log.info("Order with id: {} approved by employee with id: {}", orderId, employee.getId());
     }
 
     @Override
     public OrdersDto getOrderById(Long orderId) {
         Orders orders = ordersRepository
                 .findById(orderId).orElseThrow(() -> new EntityNotFound("order"));
-
 
         return ordersMapper.toDto(orders);
     }
@@ -80,6 +80,8 @@ public class OrderServiceImpl implements OrderService {
                 .collect(Collectors.toSet());
 
         order.getOrderRowSet().addAll(orderRows);
+
+        log.info("Created new order with id: {}", order.getId());
 
         return ordersMapper.toDto(ordersRepository.save(order));
     }
@@ -107,11 +109,15 @@ public class OrderServiceImpl implements OrderService {
         order.getOrderRowSet().addAll(orderRows);
 
         ordersRepository.save(order);
+
+        log.info("Updated order with id: {}", orderId);
     }
 
     @Override
     public void deleteOrder(Long orderId, User user) {
         ordersRepository.deleteById(orderId);
+
+        log.info("Deleted order with id: {}", orderId);
     }
 
     @Override

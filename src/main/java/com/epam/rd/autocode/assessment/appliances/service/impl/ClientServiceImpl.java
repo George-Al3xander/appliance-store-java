@@ -9,6 +9,7 @@ import com.epam.rd.autocode.assessment.appliances.repository.RoleRepository;
 import com.epam.rd.autocode.assessment.appliances.service.ClientService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -20,6 +21,7 @@ import org.springframework.stereotype.Service;
 @Transactional
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class ClientServiceImpl implements ClientService {
 
     private final ClientRepository clientRepository;
@@ -34,7 +36,6 @@ public class ClientServiceImpl implements ClientService {
 
         return clientMapper.toDto(client);
     }
-
 
     @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @Override
@@ -59,6 +60,9 @@ public class ClientServiceImpl implements ClientService {
         Client client = clientMapper.toEntity(dto);
         client.setRole(roleRepository.findByName("CLIENT"));
         Client saved = clientRepository.save(client);
+
+        log.info("Created client with id: {}", saved.getId());
+
         return clientMapper.toDto(saved);
     }
 
@@ -74,9 +78,11 @@ public class ClientServiceImpl implements ClientService {
 
         Client updated = clientRepository.save(client);
 
+        log.info("Updated client with id: {}", id);
+
         return clientMapper.toDto(updated);
     }
-    
+
     @PreAuthorize("hasRole('ADMIN') or hasRole('EMPLOYEE') or #id == authentication.principal.id")
     @Override
     public void deleteClient(Long id) {
@@ -84,5 +90,7 @@ public class ClientServiceImpl implements ClientService {
             throw new EntityNotFound("client");
         }
         clientRepository.deleteById(id);
+
+        log.info("Deleted client with id: {}", id);
     }
 }
