@@ -8,8 +8,9 @@
 </head>
 
 <body>
+<div th:insert="~{menunavy::navy}"></div>
 
-<div class="container mt-5">
+<div class="container mx-auto my-4">
 
     <h2 class="mb-4">Cart</h2>
 
@@ -80,22 +81,8 @@
 
         </div>
     </div>
-
-    <div class="mt-4 text-end">
-
-        <form th:action="@{/orders}"
-              method="post"
-              onsubmit="return confirm('Are you sure you want to create this order?');">
-
-            <button type="submit" class="btn btn-primary btn-lg">
-                Create Order
-            </button>
-
-        </form>
-
-    </div>
-
 </div>
+<div th:insert="~{footer::footer}"></div>
 
 </body>
 </html>
