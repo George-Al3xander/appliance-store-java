@@ -1,7 +1,6 @@
 package com.epam.rd.autocode.assessment.appliances.controller;
 
 import com.epam.rd.autocode.assessment.appliances.dto.OrdersDto;
-import com.epam.rd.autocode.assessment.appliances.exception.EntityNotFound;
 import com.epam.rd.autocode.assessment.appliances.model.Client;
 import com.epam.rd.autocode.assessment.appliances.model.Employee;
 import com.epam.rd.autocode.assessment.appliances.model.User;
@@ -17,6 +16,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
@@ -86,43 +86,34 @@ public class OrdersController {
         return new ModelAndView("redirect:/orders");
     }
 
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("@orderService.verifyUserAccess(#orderId, principal)")
     @GetMapping("/{orderId}")
     public ModelAndView getOrderDetails(
             @PathVariable Long orderId,
-            Principal principal
+            @AuthenticationPrincipal User currentUser
     ) {
-        User currentUser = getCurrentUserFromPrincipal(principal);
-        verifyUserAndDenyAccess(orderId, currentUser);
-
         OrdersDto order = orderService.getOrderById(orderId);
 
         return new ModelAndView("order/order", "order", order);
     }
 
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("@orderService.verifyUserAccess(#orderId, principal)")
     @PostMapping("/delete/{orderId}")
     public ModelAndView deleteOrder(
             @PathVariable Long orderId,
-            Principal principal
+            @AuthenticationPrincipal User currentUser
     ) {
-        User currentUser = getCurrentUserFromPrincipal(principal);
-        verifyUserAndDenyAccess(orderId, currentUser);
-
         orderService.deleteOrder(orderId, currentUser);
 
         return new ModelAndView("redirect:/orders");
     }
 
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("@orderService.verifyUserAccess(#orderId, principal)")
     @GetMapping("/edit/{orderId}")
     public ModelAndView editOrderPage(
             @PathVariable Long orderId,
-            Principal principal
+            @AuthenticationPrincipal User currentUser
     ) {
-        User currentUser = getCurrentUserFromPrincipal(principal);
-        verifyUserAndDenyAccess(orderId, currentUser);
-
         OrdersDto order = orderService.getOrderById(orderId);
 
         boolean isEditingAllowed = order.getApproved() && currentUser.getRole().getName().equals("CLIENT");
@@ -135,34 +126,19 @@ public class OrdersController {
         return modelAndView;
     }
 
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("@orderService.verifyUserAccess(#orderId, principal)")
     @PostMapping("/edit/{orderId}")
     public ModelAndView editOrder(
             @PathVariable Long orderId,
-            Principal principal,
             @Valid @ModelAttribute("order") OrdersDto ordersDto,
             BindingResult result
     ) {
-        User currentUser = getCurrentUserFromPrincipal(principal);
-        verifyUserAndDenyAccess(orderId, currentUser);
-
         if (!result.hasErrors()) {
             orderService.updateOrder(orderId, ordersDto);
             return new ModelAndView("redirect:/orders/" + orderId);
         }
 
         return new ModelAndView("order/editOrder", "order", ordersDto);
-    }
-
-    private void verifyUserAndDenyAccess(Long orderId, User user) {
-        if (!orderService.verifyUserAccess(orderId, user)) {
-            throw new EntityNotFound("order");
-        }
-    }
-
-    private User getCurrentUserFromPrincipal(Principal principal) {
-        String email = principal.getName();
-        return userRepository.findByEmail(email);
     }
 
     @ModelAttribute("orderHeaders")
