@@ -53,7 +53,7 @@
 
             <thead class="table-dark">
             <tr>
-                <th th:replace="fragments::sortingHeaders('/',${appliances}, ${applianceHeaders})"></th>
+                <th th:replace="fragments::sortingHeaders('/',${appliances}, ${applianceHeaders},'appliance')"></th>
                 <th sec:authorize="isAuthenticated()" th:text="#{appliance.actions}">
                     Actions
                 </th>

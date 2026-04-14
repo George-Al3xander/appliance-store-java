@@ -47,7 +47,7 @@
 
             <thead>
             <tr class="table-dark">
-                <th th:replace="fragments::sortingHeaders('/employees',${employees}, ${employeeHeaders})"></th>
+                <th th:replace="fragments::sortingHeaders('/employees',${employees}, ${employeeHeaders}, 'employee')"></th>
                 <th th:text="#{employee.actions}">Actions</th>
             </tr>
             </thead>

@@ -30,7 +30,7 @@
 </nav>
 
 <!-- SORTING HEADERS -->
-<th th:fragment="sortingHeaders(baseUrl, entityPage, headers)"
+<th th:fragment="sortingHeaders(baseUrl, entityPage, headers, entity)"
     th:each="header : ${headers}">
 
     <a th:href="@{${baseUrl}(
@@ -38,7 +38,7 @@
                     size=${entityPage.size},
                     sort=${@paginationHelper.toggleSort(entityPage.sort,header)}
                    )}"
-       th:text="${header}"
+       th:text="#{${entity + '.header.' + header}}"
        class="d-block"
        th:title="#{sorting.tooltip}">
         Header

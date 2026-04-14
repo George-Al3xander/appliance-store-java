@@ -37,7 +37,7 @@
 
                 <thead class="table-light">
                 <tr>
-                    <th th:replace="fragments::sortingHeaders('/orders',${orders}, ${orderHeaders})"></th>
+                    <th th:replace="fragments::sortingHeaders('/orders',${orders}, ${orderHeaders}, 'order')"></th>
 
                     <th class="text-end"
                         th:text="#{order.actions}">

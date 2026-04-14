@@ -49,7 +49,7 @@
 
             <thead class="table-dark">
             <tr>
-                <th th:replace="fragments::sortingHeaders('/manufacturers',${manufacturers}, ${manufacturerHeaders})"></th>
+                <th th:replace="fragments::sortingHeaders('/manufacturers',${manufacturers}, ${manufacturerHeaders}, 'manufacturer')"></th>
 
                 <th sec:authorize="hasAnyRole('ADMIN','EMPLOYEE')"
                     th:text="#{manufacturer.actions}">
