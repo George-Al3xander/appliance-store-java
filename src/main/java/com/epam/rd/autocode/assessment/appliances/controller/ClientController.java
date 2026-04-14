@@ -84,11 +84,12 @@ public class ClientController {
     @PostMapping("/edit")
     public ModelAndView editClient(
             @Valid @ModelAttribute(DTO_KEY) ClientDto clientDto,
+            @RequestHeader(value = "referer", required = false) String referer,
             BindingResult result
     ) {
         if (!result.hasErrors()) {
             clientService.updateClient(clientDto.getId(), clientDto);
-            return new ModelAndView("redirect:/clients");
+            return new ModelAndView("redirect:" + (referer != null ? referer : "/"));
         }
 
         return new ModelAndView("client/editClient");

@@ -89,8 +89,7 @@ public class OrdersController {
     @PreAuthorize("@orderService.verifyUserAccess(#orderId, principal)")
     @GetMapping("/{orderId}")
     public ModelAndView getOrderDetails(
-            @PathVariable Long orderId,
-            @AuthenticationPrincipal User currentUser
+            @PathVariable Long orderId
     ) {
         OrdersDto order = orderService.getOrderById(orderId);
 

@@ -4,6 +4,7 @@ import com.epam.rd.autocode.assessment.appliances.dto.OrdersDto;
 import com.epam.rd.autocode.assessment.appliances.model.Client;
 import com.epam.rd.autocode.assessment.appliances.model.Employee;
 import com.epam.rd.autocode.assessment.appliances.model.User;
+import com.epam.rd.autocode.assessment.appliances.model.UserPrincipal;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -22,5 +23,5 @@ public interface OrderService {
 
     void deleteOrder(Long orderId, User user);
 
-    boolean verifyUserAccess(Long orderId, User user);
+    boolean verifyUserAccess(Long orderId, UserPrincipal user);
 }
