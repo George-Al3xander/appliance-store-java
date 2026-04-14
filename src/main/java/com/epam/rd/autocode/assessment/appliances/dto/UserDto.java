@@ -16,15 +16,18 @@ public class UserDto {
 
     private Long id;
 
-    @NotBlank
-    @Size(min = 2, max = 100)
+    @NotBlank(message = "{user.name.notBlank}")
+    @Size(min = 2, max = 100, message = "{user.name.size}")
     private String name;
 
-    @NotBlank
-    @Email
-    @Size(max = 255)
+    @NotBlank(message = "{user.email.notBlank}")
+    @Email(message = "{user.email.invalid}")
+    @Size(max = 255, message = "{user.email.size}")
     private String email;
 
-    @StrongPasswordConstraint(groups = OnCreate.class)
+    @StrongPasswordConstraint(
+            message = "{user.password.weak}",
+            groups = OnCreate.class
+    )
     private String password;
 }

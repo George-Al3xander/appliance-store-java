@@ -18,16 +18,16 @@ import java.util.List;
 public class OrdersDto {
     private Long id;
 
-    @NotNull
+    @NotNull(message = "{order.employee.notNull}")
     private Employee employee;
 
-    @NotNull
+    @NotNull(message = "{order.client.notNull}")
     private Client client;
 
-    @NotNull
-    @Size(min = 1)
-    private List<@NotNull OrderRow> orderRowSet = new ArrayList<>();
+    @NotNull(message = "{order.rows.notNull}")
+    @Size(min = 1, message = "{order.rows.size}")
+    private List<@NotNull(message = "{order.row.notNull}") OrderRow> orderRowSet = new ArrayList<>();
 
-    @NotNull
+    @NotNull(message = "{order.approved.notNull}")
     private Boolean approved;
 }

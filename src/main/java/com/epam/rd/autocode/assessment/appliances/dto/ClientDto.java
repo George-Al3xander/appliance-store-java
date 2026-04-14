@@ -19,7 +19,7 @@ public class ClientDto extends UserDto {
         super(id, name, email, password);
         this.card = card;
     }
-
-    @ClientCardConstraint
+    
+    @ClientCardConstraint(message = "{client.card.invalid.format}")
     private String card;
 }

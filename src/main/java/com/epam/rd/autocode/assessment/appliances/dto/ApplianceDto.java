@@ -19,37 +19,37 @@ import java.math.BigDecimal;
 public class ApplianceDto {
     private Long id;
 
-    @NotNull
-    @NotBlank
-    @Size(min = 2, max = 100)
+    @NotNull(message = "{appliance.name.notNull}")
+    @NotBlank(message = "{appliance.name.notBlank}")
+    @Size(min = 2, max = 100, message = "{appliance.name.size}")
     private String name;
 
-    @NotNull
+    @NotNull(message = "{appliance.category.notNull}")
     private Category category;
 
-    @NotBlank
-    @Size(min = 2, max = 100)
+    @NotBlank(message = "{appliance.model.notBlank}")
+    @Size(min = 2, max = 100, message = "{appliance.model.size}")
     private String model;
 
-    @NotNull
+    @NotNull(message = "{appliance.manufacturer.notNull}")
     private Manufacturer manufacturer;
 
-    @NotNull
+    @NotNull(message = "{appliance.powerType.notNull}")
     private PowerType powerType;
 
-    @NotBlank
-    @Size(min = 2, max = 255)
+    @NotBlank(message = "{appliance.characteristic.notBlank}")
+    @Size(min = 2, max = 255, message = "{appliance.characteristic.size}")
     private String characteristic;
 
-    @NotBlank
-    @Size(min = 5, max = 1000)
+    @NotBlank(message = "{appliance.description.notBlank}")
+    @Size(min = 5, max = 1000, message = "{appliance.description.size}")
     private String description;
 
-    @NotNull
-    @Positive
+    @NotNull(message = "{appliance.power.notNull}")
+    @Positive(message = "{appliance.power.positive}")
     private Integer power;
 
-    @NotNull
-    @Positive
+    @NotNull(message = "{appliance.price.notNull}")
+    @Positive(message = "{appliance.price.positive}")
     private BigDecimal price;
 }

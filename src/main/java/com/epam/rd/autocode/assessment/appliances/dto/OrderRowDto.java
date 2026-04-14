@@ -15,14 +15,14 @@ import java.math.BigDecimal;
 public class OrderRowDto {
     private Long id;
 
-    @NotNull
+    @NotNull(message = "{orderRow.appliance.notNull}")
     private Appliance appliance;
 
-    @NotNull
-    @Positive
+    @NotNull(message = "{orderRow.number.notNull}")
+    @Positive(message = "{orderRow.number.positive}")
     private Long number;
 
-    @NotNull
-    @Positive
+    @NotNull(message = "{orderRow.amount.notNull}")
+    @Positive(message = "{orderRow.amount.positive}")
     private BigDecimal amount;
 }

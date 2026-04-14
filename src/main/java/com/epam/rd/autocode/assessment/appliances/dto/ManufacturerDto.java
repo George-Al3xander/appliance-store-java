@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 public class ManufacturerDto {
     private Long id;
 
-    @NotBlank
-    @Size(min = 2, max = 100)
+    @NotBlank(message = "{manufacturer.name.notBlank}")
+    @Size(min = 2, max = 100, message = "{manufacturer.name.size}")
     private String name;
 }

@@ -21,7 +21,7 @@ public class EmployeeDto extends UserDto {
         this.department = department;
     }
 
-    @NotBlank
-    @Size(min = 2, max = 100)
+    @NotBlank(message = "{employee.department.notBlank}")
+    @Size(min = 2, max = 100, message = "{employee.department.size}")
     private String department;
 }

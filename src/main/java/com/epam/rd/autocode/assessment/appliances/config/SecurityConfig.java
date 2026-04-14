@@ -42,6 +42,8 @@ public class SecurityConfig {
                         ).anonymous()
                         .requestMatchers(
                                 "/",
+                                "/clients/new",
+                                "/employees/new",
                                 "/manufacturers",
                                 "/error"
                         ).permitAll()
