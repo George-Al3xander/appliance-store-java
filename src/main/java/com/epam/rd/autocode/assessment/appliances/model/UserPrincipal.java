@@ -48,4 +48,12 @@ public class UserPrincipal implements UserDetails {
     public boolean isEnabled() {
         return true;
     }
+
+    public Role getRole() {
+        return user.getRole();
+    }
+
+    public Long getId() {
+        return user.getId();
+    }
 }

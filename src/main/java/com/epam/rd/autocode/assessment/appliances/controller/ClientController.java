@@ -66,7 +66,7 @@ public class ClientController {
         return new ModelAndView("client/newClient");
     }
 
-    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE') or principal.id == #clientId")
     @GetMapping("/edit/{clientId}")
     public ModelAndView editClientsPage(
             @PathVariable Long clientId
@@ -80,7 +80,7 @@ public class ClientController {
         );
     }
 
-    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE') or principal.id == #clientDto.id")
     @PostMapping("/edit")
     public ModelAndView editClient(
             @Valid @ModelAttribute(DTO_KEY) ClientDto clientDto,
