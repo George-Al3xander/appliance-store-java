@@ -6,26 +6,26 @@
         th:object="${userDto}" role="form" method="post"
 >
     <input type="hidden" th:field="*{id}"/>
-    <div class="form-group">
+    <div class="form-group mb-3">
         <label for="email">Email address</label>
         <input type="email" th:field="*{email}" class="form-control" id="email" aria-describedby="email"
                placeholder="Enter email">
         <p th:if="${#fields.hasErrors('email')}" th:errorclass="error" th:errors="*{email}" class="text-danger">
             Errors</p>
     </div>
-    <div class="form-group">
+    <div class="form-group mb-3">
         <label for="name">Name</label>
         <input type="text" th:field="*{name}" class="form-control" id="name" placeholder="Name">
         <p th:if="${#fields.hasErrors('name')}" th:errorclass="error" th:errors="*{name}" class="text-danger">Errors</p>
     </div>
 
-    <div th:if="${isClient}" class="form-group">
+    <div th:if="${isClient}" class="form-group mb-3">
         <label for="card">Card</label>
         <input type="text" th:field="*{card}" class="form-control" id="card" placeholder="Card">
         <p th:if="${#fields.hasErrors('card')}" th:errorclass="error" th:errors="*{card}" class="text-danger">Errors</p>
     </div>
 
-    <div th:if="${!isClient}" class="form-group">
+    <div th:if="${!isClient}" class="form-group mb-3">
         <label for="department">Department</label>
         <input type="text" th:field="*{department}" class="form-control" id="department" placeholder="Department">
         <p th:if="${#fields.hasErrors('department')}" th:errorclass="error" th:errors="*{department}"
@@ -33,7 +33,7 @@
     </div>
 
 
-    <div th:if="${includePassword}" class="form-group">
+    <div th:if="${includePassword}" class="form-group mb-3">
         <label for="password">Password</label>
         <input type="password" th:field="*{password}" class="form-control" id="password" placeholder="Password">
         <p th:if="${#fields.hasErrors('password')}" th:errorclass="error" th:errors="*{password}"

@@ -11,9 +11,11 @@
 </head>
 <body>
 <div th:insert="~{menunavy::navy}"></div>
-<h1 th:text="#{employee.btn.new}"></h1>
-<div th:replace="auth/fragments :: userForm(@{/employees/edit},${userDto},${false},${false} )">
-    Employee form
+<div class="container mx-auto my-4">
+    <h1 th:text="#{employee.btn.new}"></h1>
+    <div th:replace="auth/fragments :: userForm(@{/employees/edit},${userDto},${false},${false} )">
+        Employee form
+    </div>
 </div>
 <div th:insert="~{footer::footer}"></div>
 </body>

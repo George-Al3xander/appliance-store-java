@@ -9,8 +9,9 @@
           rel="stylesheet">
 </head>
 <body>
+<div th:insert="~{menunavy::navy}"></div>
 
-<div class="container mt-5">
+<div class="container mx-auto my-4">
 
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h3>Orders</h3>
@@ -93,6 +94,7 @@
     <div class="my-3" th:replace="~{fragments :: pagination('/',${orders})}"></div>
 
 </div>
+<div th:insert="~{footer::footer}"></div>
 
 </body>
 </html>

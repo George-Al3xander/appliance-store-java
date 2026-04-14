@@ -41,7 +41,7 @@
 
 <div th:insert="~{menunavy::navy}"></div>
 
-<div class="container">
+<div class="container mx-auto my-4">
     <h1 th:text="#{client.btn.new}">New Client</h1>
 
     <div th:replace="auth/fragments :: userForm(@{/clients/new},${userDto},${true},${true} )">

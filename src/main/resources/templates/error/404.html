@@ -10,8 +10,17 @@
     <title>Page Not Found</title>
 </head>
 <body>
-<h1>Oops! Page not found (404)</h1>
-<p>The page you are looking for might have been removed or does not exist.</p>
-<a th:href="@{/}">Go back to home</a>
+<div th:insert="~{menunavy::navy}"></div>
+
+
+<div class="card shadow-lg text-center p-4 mt-4 container" style="max-width: 500px; width: 100%;">
+    <div class="card-body">
+        <h1 class="card-title text-danger mb-3">Oops! Page not found (404)</h1>
+        <p class="card-text text-secondary mb-4" th:text="${message}">The page you are looking for might have been
+            removed or does not exist.</p>
+        <a th:href="@{/}" class="btn btn-primary btn-lg">Go back to home</a>
+    </div>
+</div>
+<div th:insert="~{footer::footer}"></div>
 </body>
 </html>

@@ -11,8 +11,10 @@
 </head>
 <body>
 <div th:insert="~{menunavy::navy}"></div>
-<h1 th:text="#{manufacturer.btn.new}"></h1>
-<div th:replace="~{manufacture/form :: manufacturerForm(@{/manufacturers/edit}, manufacturerDto)}"></div>
+<div class="container mx-auto my-4">
+    <h1 th:text="#{manufacturer.btn.new}"></h1>
+    <div th:replace="~{manufacture/form :: manufacturerForm(@{/manufacturers/edit}, manufacturerDto)}"></div>
+</div>
 
 <div th:insert="~{footer::footer}"></div>
 </body>

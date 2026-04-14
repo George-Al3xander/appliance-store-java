@@ -28,12 +28,9 @@
 
 <div class="container">
     <h1 class="text-center" th:text="#{manufacturer.header.list}">Manufacturers List</h1>
+    <a th:href="@{manufacturers/add}" class="btn btn-primary mb-4" th:text="#{manufacturer.btn.new}"
+       sec:authorize="hasAnyRole('ADMIN','EMPLOYEE')">New employee</a>
 
-    <div class="mt-4 text-end">
-        <a th:href="@{manufacturers/add}" class="btn btn-success btn-lg" th:text="#{manufacturer.btn.new}"
-           sec:authorize="hasAnyRole('ADMIN','EMPLOYEE')">Add New
-            Manufacturer</a>
-    </div>
     <div class="table-responsive">
         <table class="table table-striped table-hover align-middle">
             <thead class="table-dark">
