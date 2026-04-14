@@ -11,9 +11,12 @@
 </head>
 <body>
 <div th:insert="~{menunavy::navy}"></div>
-<h1 th:text="#{appliance.btn.new}"></h1>
 
-<div th:replace="~{appliance/form :: applianceForm(@{/appliances/new}, applianceDto)}"></div>
-<div th:insert="~{footer::footer}"></div>
+<div class="container mx-auto my-4">
+    <h1 th:text="#{appliance.btn.new}"></h1>
+    <div th:replace="~{appliance/form :: applianceForm(@{/appliances/new}, applianceDto)}"></div>
+    <div th:insert="~{footer::footer}"></div>
+</div>
+
 </body>
 </html>
