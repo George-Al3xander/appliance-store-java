@@ -4,6 +4,7 @@ import com.epam.rd.autocode.assessment.appliances.dto.OrdersDto;
 import com.epam.rd.autocode.assessment.appliances.model.Client;
 import com.epam.rd.autocode.assessment.appliances.model.Employee;
 import com.epam.rd.autocode.assessment.appliances.model.User;
+import com.epam.rd.autocode.assessment.appliances.model.UserPrincipal;
 import com.epam.rd.autocode.assessment.appliances.repository.ClientRepository;
 import com.epam.rd.autocode.assessment.appliances.repository.EmployeeRepository;
 import com.epam.rd.autocode.assessment.appliances.repository.UserRepository;
@@ -111,7 +112,7 @@ public class OrdersController {
     @GetMapping("/edit/{orderId}")
     public ModelAndView editOrderPage(
             @PathVariable Long orderId,
-            @AuthenticationPrincipal User currentUser
+            @AuthenticationPrincipal UserPrincipal currentUser
     ) {
         OrdersDto order = orderService.getOrderById(orderId);
 

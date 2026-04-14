@@ -1,10 +1,7 @@
 package com.epam.rd.autocode.assessment.appliances.controller;
 
 import com.epam.rd.autocode.assessment.appliances.dto.OrdersDto;
-import com.epam.rd.autocode.assessment.appliances.model.Client;
-import com.epam.rd.autocode.assessment.appliances.model.Employee;
-import com.epam.rd.autocode.assessment.appliances.model.Role;
-import com.epam.rd.autocode.assessment.appliances.model.User;
+import com.epam.rd.autocode.assessment.appliances.model.*;
 import com.epam.rd.autocode.assessment.appliances.repository.ClientRepository;
 import com.epam.rd.autocode.assessment.appliances.repository.EmployeeRepository;
 import com.epam.rd.autocode.assessment.appliances.repository.UserRepository;
@@ -25,8 +22,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -53,6 +49,7 @@ class OrdersControllerTest {
     private OrdersDto ordersDto;
     private Page<OrdersDto> ordersPage;
     private BindingResult bindingResult;
+    private UserPrincipal userPrincipal;
 
     @BeforeEach
     void setUp() {
@@ -75,6 +72,8 @@ class OrdersControllerTest {
         ordersPage = new PageImpl<>(List.of(ordersDto));
 
         bindingResult = mock(BindingResult.class);
+
+        userPrincipal = mock(UserPrincipal.class);
     }
 
     @Test
@@ -96,10 +95,14 @@ class OrdersControllerTest {
         when(clientRepository.findByEmail("test@example.com")).thenReturn(Optional.of(client));
         when(orderService.getAllOrdersForClient(any(Pageable.class), eq(client))).thenReturn(ordersPage);
 
-        ModelAndView result = ordersController.getOrders(PageRequest.of(0, 20, Sort.by("id").ascending()), principal);
+        ModelAndView result = ordersController.getOrders(
+                PageRequest.of(0, 20, Sort.by("id").ascending()),
+                principal
+        );
 
         assertEquals("order/orders", result.getViewName());
         assertEquals(ordersPage, result.getModel().get("orders"));
+
         verify(clientRepository).findByEmail("test@example.com");
         verify(orderService).getAllOrdersForClient(any(Pageable.class), eq(client));
         verify(orderService, never()).getAllOrders(any(Pageable.class));
@@ -111,10 +114,14 @@ class OrdersControllerTest {
         when(clientRepository.findByEmail("test@example.com")).thenReturn(Optional.empty());
         when(orderService.getAllOrders(any(Pageable.class))).thenReturn(ordersPage);
 
-        ModelAndView result = ordersController.getOrders(PageRequest.of(0, 20, Sort.by("id").ascending()), principal);
+        ModelAndView result = ordersController.getOrders(
+                PageRequest.of(0, 20, Sort.by("id").ascending()),
+                principal
+        );
 
         assertEquals("order/orders", result.getViewName());
         assertEquals(ordersPage, result.getModel().get("orders"));
+
         verify(clientRepository).findByEmail("test@example.com");
         verify(orderService).getAllOrders(any(Pageable.class));
         verify(orderService, never()).getAllOrdersForClient(any(Pageable.class), any(Client.class));
@@ -122,8 +129,8 @@ class OrdersControllerTest {
 
     @Test
     void approveOrder_Successful_AdminOrEmployeeRole() {
-        when(employeeRepository.findByEmail("test@example.com")).thenReturn(employee);
         when(principal.getName()).thenReturn("test@example.com");
+        when(employeeRepository.findByEmail("test@example.com")).thenReturn(employee);
 
         ModelAndView result = ordersController.approveOrder(100L, principal);
 
@@ -140,6 +147,7 @@ class OrdersControllerTest {
 
         assertEquals("order/order", result.getViewName());
         assertEquals(ordersDto, result.getModel().get("order"));
+
         verify(orderService).getOrderById(10L);
     }
 
@@ -154,13 +162,14 @@ class OrdersControllerTest {
     @Test
     void editOrderPage_EditingNotAllowed() {
         when(orderService.getOrderById(10L)).thenReturn(ordersDto);
-        user.setRole(new Role(1L, "CLIENT"));
+        ordersDto.setApproved(false);
 
-        ModelAndView result = ordersController.editOrderPage(10L, user);
+        ModelAndView result = ordersController.editOrderPage(10L, userPrincipal);
 
         assertEquals("order/editOrder", result.getViewName());
         assertEquals(ordersDto, result.getModel().get("order"));
         assertFalse((Boolean) result.getModel().get("isLocked"));
+
         verify(orderService).getOrderById(10L);
     }
 
@@ -168,13 +177,14 @@ class OrdersControllerTest {
     void editOrderPage_EditingAllowedForClient() {
         ordersDto.setApproved(true);
         when(orderService.getOrderById(10L)).thenReturn(ordersDto);
-        user.setRole(new Role(1L, "CLIENT"));
+        when(userPrincipal.getRole()).thenReturn(new Role(1L, "CLIENT"));
 
-        ModelAndView result = ordersController.editOrderPage(10L, user);
+        ModelAndView result = ordersController.editOrderPage(10L, userPrincipal);
 
         assertEquals("order/editOrder", result.getViewName());
         assertEquals(ordersDto, result.getModel().get("order"));
         assertTrue((Boolean) result.getModel().get("isLocked"));
+
         verify(orderService).getOrderById(10L);
     }
 
@@ -196,7 +206,7 @@ class OrdersControllerTest {
 
         assertEquals("order/editOrder", result.getViewName());
         assertEquals(ordersDto, result.getModel().get("order"));
-        verify(orderService, never()).updateOrder(any(Long.class), any(OrdersDto.class));
+        verify(orderService, never()).updateOrder(anyLong(), any(OrdersDto.class));
     }
 
     @Test
