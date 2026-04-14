@@ -1,17 +1,47 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <body>
-<form th:fragment="manufacturerForm(actionUrl, manufacturerDto)" action="#" th:action="${actionUrl}"
-      th:object="${manufacturerDto}" method="post">
+
+<form th:fragment="manufacturerForm(actionUrl, manufacturerDto)"
+      th:action="${actionUrl}"
+      th:object="${manufacturerDto}"
+      method="post">
+
     <input type="hidden" th:field="*{id}"/>
-    <p>
-        <span th:text="#{object.manufacturer.name}"></span> <input type="text" th:field="*{name}"/>
-        <p th:if="${#fields.hasErrors('name')}" th:errorclass="error" th:errors="*{name}" class="text-danger">Invalid field</p>
-    </p>
-    <div class="btn-group">
-        <button type="submit" class="btn btn-primary">Submit</button>
-        <input type="reset" class="btn btn-secondary" value="Reset"/>
+
+    <!-- NAME -->
+    <div class="mb-3">
+
+        <label th:text="#{object.manufacturer.name}">Name</label>
+
+        <input type="text"
+               th:field="*{name}"
+               class="form-control"/>
+
+        <p th:if="${#fields.hasErrors('name')}"
+           th:errors="*{name}"
+           class="text-danger">
+            Invalid field
+        </p>
+
     </div>
+
+    <!-- BUTTONS -->
+    <div class="btn-group">
+
+        <button type="submit"
+                class="btn btn-primary"
+                th:text="#{btn.submit}">
+            Submit
+        </button>
+
+        <input type="reset"
+               class="btn btn-secondary"
+               th:value="#{btn.reset}"/>
+
+    </div>
+
 </form>
+
 </body>
 </html>

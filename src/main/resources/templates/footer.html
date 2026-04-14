@@ -1,11 +1,22 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
-<footer th:fragment="footer" class="footer fixed-bottom text-center" style="background-color: #333; color: white;">
+
+<footer th:fragment="footer"
+        class="footer fixed-bottom text-center"
+        style="background-color: #333; color: white;">
+
     <div>
-        <span class="text-center" th:text="${#dates.year(#dates.createNow())}">2026</span>
-        <span>Appliances shop</span>
+
+        <span th:text="${#dates.year(#dates.createNow())}">2026</span>
+
+        <span th:text="#{app.name}">
+            Appliances shop
+        </span>
+
     </div>
+
 </footer>
+
 </body>
 </html>

@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New Employee</title>
 
-    <!-- Bootstrap CSS -->
+    <title th:text="#{employee.title.new}">New Employee</title>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
@@ -37,32 +37,54 @@
         }
     </style>
 </head>
+
 <body>
 
 <div th:insert="~{menunavy::navy}"></div>
 
 <div class="container">
-    <h1 th:text="#{employee.btn.new}">New Employee</h1>
 
-    <div th:replace="auth/fragments :: userForm(@{/employees/new},${userDto},${false},${true} )">
+    <h1 th:text="#{employee.header.new}">New Employee</h1>
+
+    <div th:replace="auth/fragments :: userForm(
+            @{/employees/new},
+            ${userDto},
+            ${false},
+            ${true}
+        )">
         Employee form
     </div>
 
     <div class="form-links">
+
         <p>
-            Already have an employee account?
-            <a th:href="@{/employee/login}" class="link-primary">Log in</a>
+            <span th:text="#{employee.link.haveAccountText}">
+                Already have an employee account?
+            </span>
+            <a th:href="@{/employee/login}"
+               class="link-primary"
+               th:text="#{employee.link.login}">
+                Log in
+            </a>
         </p>
+
         <p>
-            Are you a client?
-            <a th:href="@{/clients/new}" class="link-success">Register as client</a>
+            <span th:text="#{employee.link.clientText}">
+                Are you a client?
+            </span>
+            <a th:href="@{/clients/new}"
+               class="link-success"
+               th:text="#{employee.link.registerClient}">
+                Register as client
+            </a>
         </p>
+
     </div>
+
 </div>
 
 <div th:insert="~{footer::footer}"></div>
 
-<!-- Bootstrap JS Bundle -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>

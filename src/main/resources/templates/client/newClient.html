@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New Client</title>
 
-    <!-- Bootstrap CSS -->
+    <title th:text="#{client.title.new}">New Client</title>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
@@ -37,32 +37,54 @@
         }
     </style>
 </head>
+
 <body>
 
 <div th:insert="~{menunavy::navy}"></div>
 
 <div class="container mx-auto my-4">
-    <h1 th:text="#{client.btn.new}">New Client</h1>
 
-    <div th:replace="auth/fragments :: userForm(@{/clients/new},${userDto},${true},${true} )">
+    <h1 th:text="#{client.header.new}">New Client</h1>
+
+    <div th:replace="auth/fragments :: userForm(
+            @{/clients/new},
+            ${userDto},
+            ${true},
+            ${true}
+        )">
         Client form
     </div>
 
     <div class="form-links">
+
         <p>
-            Already have an account?
-            <a th:href="@{/login}" class="link-primary">Log in</a>
+            <span th:text="#{client.link.haveAccountText}">
+                Already have an account?
+            </span>
+            <a th:href="@{/login}"
+               class="link-primary"
+               th:text="#{client.link.login}">
+                Log in
+            </a>
         </p>
+
         <p>
-            Are you an employee?
-            <a th:href="@{/employee/new}" class="link-success">Register as employee</a>
+            <span th:text="#{client.link.employeeText}">
+                Are you an employee?
+            </span>
+            <a th:href="@{/employee/new}"
+               class="link-success"
+               th:text="#{client.link.registerEmployee}">
+                Register as employee
+            </a>
         </p>
+
     </div>
+
 </div>
 
 <div th:insert="~{footer::footer}"></div>
 
-<!-- Bootstrap JS Bundle -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>

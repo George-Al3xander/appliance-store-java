@@ -1,95 +1,129 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <!-- Add Bootstrap CSS link -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
 </head>
+
 <body>
+
 <div class="container mt-5">
-    <form th:fragment="applianceForm(actionUrl, applianceDto)" th:action="${actionUrl}" th:object="${applianceDto}"
+
+    <form th:fragment="applianceForm(actionUrl, applianceDto)"
+          th:action="${actionUrl}"
+          th:object="${applianceDto}"
           method="post">
+
         <input type="hidden" th:field="*{id}"/>
 
+        <!-- NAME -->
         <div class="form-group mb-3">
-            <label th:text="#{object.appliance.name}"></label>
+            <label th:text="#{appliance.field.name}"></label>
             <input type="text" th:field="*{name}" class="form-control"/>
-            <p th:if="${#fields.hasErrors('name')}" th:errorclass="error" th:errors="*{name}" class="text-danger">
-                Invalid field</p>
+            <p th:if="${#fields.hasErrors('name')}"
+               th:errors="*{name}"
+               class="text-danger"></p>
         </div>
 
+        <!-- CATEGORY -->
         <div class="form-group mb-3">
-            <label th:text="#{object.appliance.category}"></label>
+            <label th:text="#{appliance.field.category}"></label>
             <select th:field="*{category}" class="form-control">
-                <option th:each="category : ${categories}" th:value="${category}" th:text="${category}"></option>
+                <option th:each="category : ${categories}"
+                        th:value="${category}"
+                        th:text="${category}">
+                </option>
             </select>
-            <p th:if="${#fields.hasErrors('category')}" th:errorclass="error" th:errors="*{category}"
-               class="text-danger">Invalid field</p>
+            <p th:if="${#fields.hasErrors('category')}"
+               th:errors="*{category}"
+               class="text-danger"></p>
         </div>
 
+        <!-- MODEL -->
         <div class="form-group mb-3">
-            <label th:text="#{object.appliance.model}"></label>
+            <label th:text="#{appliance.field.model}"></label>
             <input type="text" th:field="*{model}" class="form-control"/>
-            <p th:if="${#fields.hasErrors('model')}" th:errorclass="error" th:errors="*{model}" class="text-danger">
-                Invalid field</p>
+            <p th:if="${#fields.hasErrors('model')}"
+               th:errors="*{model}"
+               class="text-danger"></p>
         </div>
 
+        <!-- MANUFACTURER -->
         <div class="form-group mb-3">
-            <label th:text="#{object.appliance.manufacturer}"></label>
+            <label th:text="#{appliance.field.manufacturer}"></label>
             <select th:field="*{manufacturer}" class="form-control">
-                <option th:each="manufacturer : ${manufacturers}" th:value="${manufacturer.getId()}"
-                        th:text="${manufacturer.getName()}"></option>
+                <option th:each="manufacturer : ${manufacturers}"
+                        th:value="${manufacturer.getId()}"
+                        th:text="${manufacturer.getName()}">
+                </option>
             </select>
-            <p th:if="${#fields.hasErrors('manufacturer')}" th:errorclass="error" th:errors="*{manufacturer}"
-               class="text-danger">Invalid field</p>
+            <p th:if="${#fields.hasErrors('manufacturer')}"
+               th:errors="*{manufacturer}"
+               class="text-danger"></p>
         </div>
 
+        <!-- POWER TYPE -->
         <div class="form-group mb-3">
-            <label th:text="#{object.appliance.powerType}"></label>
+            <label th:text="#{appliance.field.powerType}"></label>
             <select th:field="*{powerType}" class="form-control">
-                <option th:each="powerType : ${powerTypes}" th:value="${powerType}" th:text="${powerType}"></option>
+                <option th:each="powerType : ${powerTypes}"
+                        th:value="${powerType}"
+                        th:text="${powerType}">
+                </option>
             </select>
-            <p th:if="${#fields.hasErrors('powerType')}" th:errorclass="error" th:errors="*{powerType}"
-               class="text-danger">Invalid field</p>
+            <p th:if="${#fields.hasErrors('powerType')}"
+               th:errors="*{powerType}"
+               class="text-danger"></p>
         </div>
 
+        <!-- CHARACTERISTIC -->
         <div class="form-group mb-3">
-            <label th:text="#{object.appliance.characteristic}"></label>
+            <label th:text="#{appliance.field.characteristic}"></label>
             <input type="text" th:field="*{characteristic}" class="form-control"/>
-            <p th:if="${#fields.hasErrors('characteristic')}" th:errorclass="error" th:errors="*{characteristic}"
-               class="text-danger">Invalid field</p>
+            <p th:if="${#fields.hasErrors('characteristic')}"
+               th:errors="*{characteristic}"
+               class="text-danger"></p>
         </div>
 
+        <!-- DESCRIPTION -->
         <div class="form-group mb-3">
-            <label th:text="#{object.appliance.description}"></label>
+            <label th:text="#{appliance.field.description}"></label>
             <input type="text" th:field="*{description}" class="form-control"/>
-            <p th:if="${#fields.hasErrors('description')}" th:errorclass="error" th:errors="*{description}"
-               class="text-danger">Invalid field</p>
+            <p th:if="${#fields.hasErrors('description')}"
+               th:errors="*{description}"
+               class="text-danger"></p>
         </div>
 
+        <!-- POWER -->
         <div class="form-group mb-3">
-            <label th:text="#{object.appliance.power}"></label>
+            <label th:text="#{appliance.field.power}"></label>
             <input type="number" min="0" th:field="*{power}" class="form-control"/>
-            <p th:if="${#fields.hasErrors('power')}" th:errorclass="error" th:errors="*{power}" class="text-danger">
-                Invalid field</p>
+            <p th:if="${#fields.hasErrors('power')}"
+               th:errors="*{power}"
+               class="text-danger"></p>
         </div>
 
+        <!-- PRICE -->
         <div class="form-group mb-3">
-            <label th:text="#{object.appliance.price}"></label>
-            <input type="number" min="0" th:field="*{price}" step="0.01" class="form-control"/>
-            <p th:if="${#fields.hasErrors('price')}" th:errorclass="error" th:errors="*{price}" class="text-danger">
-                Invalid field</p>
+            <label th:text="#{appliance.field.price}"></label>
+            <input type="number" min="0" step="0.01" th:field="*{price}" class="form-control"/>
+            <p th:if="${#fields.hasErrors('price')}"
+               th:errors="*{price}"
+               class="text-danger"></p>
         </div>
 
+        <!-- BUTTONS -->
         <div class="btn-group">
-            <button type="submit" class="btn btn-primary">Submit</button>
-            <button type="reset" class="btn btn-secondary">Reset</button>
+            <button type="submit" class="btn btn-primary" th:text="#{btn.submit}">Submit</button>
+            <button type="reset" class="btn btn-secondary" th:text="#{btn.reset}">Reset</button>
         </div>
+
     </form>
+
 </div>
 
-<!-- Add Bootstrap JS and Popper.js for potential future needs -->
 <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.1/dist/umd/popper.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
 </body>
 </html>

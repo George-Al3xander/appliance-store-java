@@ -1,45 +1,87 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
-<form
-        th:fragment="userForm(actionUrl, userDto, isClient, includePassword)" th:action="${actionUrl}"
-        th:object="${userDto}" role="form" method="post"
->
+
+<form th:fragment="userForm(actionUrl, userDto, isClient, includePassword)"
+      th:action="${actionUrl}"
+      th:object="${userDto}"
+      role="form"
+      method="post">
+
     <input type="hidden" th:field="*{id}"/>
+
+    <!-- EMAIL -->
     <div class="form-group mb-3">
-        <label for="email">Email address</label>
-        <input type="email" th:field="*{email}" class="form-control" id="email" aria-describedby="email"
-               placeholder="Enter email">
-        <p th:if="${#fields.hasErrors('email')}" th:errorclass="error" th:errors="*{email}" class="text-danger">
-            Errors</p>
-    </div>
-    <div class="form-group mb-3">
-        <label for="name">Name</label>
-        <input type="text" th:field="*{name}" class="form-control" id="name" placeholder="Name">
-        <p th:if="${#fields.hasErrors('name')}" th:errorclass="error" th:errors="*{name}" class="text-danger">Errors</p>
+        <label for="email" th:text="#{user.field.email}">Email</label>
+        <input type="email"
+               th:field="*{email}"
+               class="form-control"
+               id="email"
+               th:placeholder="#{user.placeholder.email}">
+        <p th:if="${#fields.hasErrors('email')}"
+           th:errors="*{email}"
+           class="text-danger"></p>
     </div>
 
+    <!-- NAME -->
+    <div class="form-group mb-3">
+        <label for="name" th:text="#{user.field.name}">Name</label>
+        <input type="text"
+               th:field="*{name}"
+               class="form-control"
+               id="name"
+               th:placeholder="#{user.placeholder.name}">
+        <p th:if="${#fields.hasErrors('name')}"
+           th:errors="*{name}"
+           class="text-danger"></p>
+    </div>
+
+    <!-- CLIENT CARD -->
     <div th:if="${isClient}" class="form-group mb-3">
-        <label for="card">Card</label>
-        <input type="text" th:field="*{card}" class="form-control" id="card" placeholder="Card">
-        <p th:if="${#fields.hasErrors('card')}" th:errorclass="error" th:errors="*{card}" class="text-danger">Errors</p>
+        <label for="card" th:text="#{client.field.card}">Card</label>
+        <input type="text"
+               th:field="*{card}"
+               class="form-control"
+               id="card"
+               th:placeholder="#{client.placeholder.card}">
+        <p th:if="${#fields.hasErrors('card')}"
+           th:errors="*{card}"
+           class="text-danger"></p>
     </div>
 
+    <!-- EMPLOYEE DEPARTMENT -->
     <div th:if="${!isClient}" class="form-group mb-3">
-        <label for="department">Department</label>
-        <input type="text" th:field="*{department}" class="form-control" id="department" placeholder="Department">
-        <p th:if="${#fields.hasErrors('department')}" th:errorclass="error" th:errors="*{department}"
-           class="text-danger">Errors</p>
+        <label for="department" th:text="#{employee.field.department}">Department</label>
+        <input type="text"
+               th:field="*{department}"
+               class="form-control"
+               id="department"
+               th:placeholder="#{employee.placeholder.department}">
+        <p th:if="${#fields.hasErrors('department')}"
+           th:errors="*{department}"
+           class="text-danger"></p>
     </div>
 
-
+    <!-- PASSWORD -->
     <div th:if="${includePassword}" class="form-group mb-3">
-        <label for="password">Password</label>
-        <input type="password" th:field="*{password}" class="form-control" id="password" placeholder="Password">
-        <p th:if="${#fields.hasErrors('password')}" th:errorclass="error" th:errors="*{password}"
-           class="text-danger">Errors</p>
+        <label for="password" th:text="#{user.field.password}">Password</label>
+        <input type="password"
+               th:field="*{password}"
+               class="form-control"
+               id="password"
+               th:placeholder="#{user.placeholder.password}">
+        <p th:if="${#fields.hasErrors('password')}"
+           th:errors="*{password}"
+           class="text-danger"></p>
     </div>
-    <button type="submit" class="btn btn-primary">Submit</button>
+
+    <button type="submit"
+            class="btn btn-primary"
+            th:text="#{btn.submit}">
+        Submit
+    </button>
+
 </form>
+
 </body>
 </html>

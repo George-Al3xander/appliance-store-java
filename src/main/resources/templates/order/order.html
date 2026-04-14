@@ -1,99 +1,129 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
 <head>
     <meta charset="UTF-8">
-    <title>Order Details</title>
 
-    <!-- Bootstrap 5 -->
+    <title th:text="#{order.title.details}">Order Details</title>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
           rel="stylesheet">
 </head>
+
 <body>
+
 <div th:insert="~{menunavy::navy}"></div>
 
 <div class="container mx-auto my-4">
 
     <div class="card shadow-sm">
+
         <div class="card-header bg-primary text-white">
-            <h4>Order #<span th:text="${order.id}"></span></h4>
+            <h4>
+                <span th:text="#{order.header.details}">Order</span>
+                #
+                <span th:text="${order.id}"></span>
+            </h4>
         </div>
 
         <div class="card-body">
 
+            <!-- ORDER META -->
             <div class="row mb-3">
+
                 <div class="col-md-4">
-                    <strong>Client:</strong>
-                    <span th:text="${order.client.name}">Client Name</span>
+                    <strong th:text="#{order.field.client}">Client:</strong>
+                    <span th:text="${order.client.name}"></span>
                 </div>
+
                 <div class="col-md-4">
-                    <strong>Employee:</strong>
-                    <span th:text="${order.employee != null ? order.employee.name : '—'}">—</span>
+                    <strong th:text="#{order.field.employee}">Employee:</strong>
+                    <span th:text="${order.employee != null ? order.employee.name : '—'}"></span>
                 </div>
+
                 <div class="col-md-4">
-                    <strong>Status:</strong>
+                    <strong th:text="#{order.field.status}">Status:</strong>
+
                     <span th:classappend="${order.approved} ? 'text-success' : 'text-danger'"
-                          th:text="${order.approved} ? 'Approved' : 'Pending'">
+                          th:text="${order.approved} ? #{order.status.approved} : #{order.status.pending}">
                     </span>
                 </div>
+
             </div>
 
-            <h5 class="mb-3">Order Items</h5>
+            <!-- ITEMS -->
+            <h5 class="mb-3" th:text="#{order.items.title}">
+                Order Items
+            </h5>
 
             <table class="table table-bordered table-hover">
+
                 <thead class="table-light">
                 <tr>
                     <th>#</th>
-                    <th>Appliance</th>
-                    <th>Quantity</th>
-                    <th>Price</th>
-                    <th>Total</th>
+                    <th th:text="#{order.column.appliance}">Appliance</th>
+                    <th th:text="#{order.column.quantity}">Quantity</th>
+                    <th th:text="#{order.column.price}">Price</th>
+                    <th th:text="#{order.column.total}">Total</th>
                 </tr>
                 </thead>
+
                 <tbody>
 
                 <tr th:each="row, stat : ${order.orderRowSet}">
+
                     <td th:text="${stat.index + 1}"></td>
+                    <td th:text="${row.appliance.name}"></td>
+                    <td th:text="${row.number}"></td>
+                    <td th:text="${row.appliance.price}"></td>
+                    <td th:text="${row.amount}"></td>
 
-                    <td th:text="${row.appliance.name}">Appliance</td>
-
-                    <td th:text="${row.number}">1</td>
-
-                    <td th:text="*{row.appliance.price}">
-                        0.00
-                    </td>
-
-                    <td th:text="${row.amount}">0.00</td>
                 </tr>
 
                 </tbody>
             </table>
 
+            <!-- ACTIONS -->
             <div class="mt-4 d-flex justify-content-between">
-                <form th:action="@{/orders/approve/{id}(id=${order.id})}" method="post"
+
+                <form th:action="@{/orders/approve/{id}(id=${order.id})}"
+                      method="post"
                       sec:authorize="hasAnyRole('ADMIN','EMPLOYEE')">
+
                     <button class="btn btn-success"
-                            th:if="${!order.approved}">
+                            th:if="${!order.approved}"
+                            th:text="#{btn.approve}">
                         Approve
                     </button>
+
                 </form>
 
-                <a th:href="@{/orders/edit/{id}(id=${order.id})}" class="btn btn-outline-info">
+                <a th:href="@{/orders/edit/{id}(id=${order.id})}"
+                   class="btn btn-outline-info"
+                   th:text="#{btn.edit}">
                     Edit
                 </a>
 
                 <form th:action="@{/orders/delete/{id}(id=${order.id})}"
-                      method="post"
-                >
+                      method="post">
+
                     <button class="btn btn-outline-danger"
-                            onclick="return confirm('Delete this order?')">
+                            th:text="#{btn.delete}"
+                            th:onclick="'return confirm(\'' + #{order.confirm.delete} + '\')'">
                         Delete
                     </button>
+
                 </form>
+
             </div>
 
         </div>
+
     </div>
+
 </div>
+
 <div th:insert="~{footer::footer}"></div>
 
 </body>

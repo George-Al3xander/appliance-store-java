@@ -2,12 +2,15 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Edit Order</title>
+
+    <title th:text="#{order.title.edit}">Edit Order</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
           rel="stylesheet">
 </head>
+
 <body>
+
 <div th:insert="~{menunavy::navy}"></div>
 
 <div class="container mx-auto my-4">
@@ -15,18 +18,28 @@
     <div class="card shadow-sm">
 
         <div class="card-header bg-primary text-white">
-            <h4>Edit Order #<span th:text="${order.id}"></span></h4>
+            <h4>
+                <span th:text="#{order.header.edit}">Edit Order</span>
+                #
+                <span th:text="${order.id}"></span>
+            </h4>
         </div>
 
         <div class="card-body">
 
-            <form th:action="@{/orders/edit/{id}(id=${order.id})}" th:object="${order}" method="post">
+            <form th:action="@{/orders/edit/{id}(id=${order.id})}"
+                  th:object="${order}"
+                  method="post">
 
                 <input type="hidden" th:field="*{id}"/>
                 <input type="hidden" th:field="*{client.id}"/>
                 <input type="hidden" th:field="*{employee.id}"/>
+
+                <!-- APPROVED -->
                 <div class="form-check mb-4">
-                    <input type="hidden" th:field="*{approved}"
+
+                    <input type="hidden"
+                           th:field="*{approved}"
                            th:if="${#authorization.expression('hasRole(''CLIENT'')')}"/>
 
                     <input class="form-check-input"
@@ -34,20 +47,27 @@
                            th:field="*{approved}"
                            th:disabled="${#authorization.expression('hasRole(''CLIENT'')')}"/>
 
-                    <label class="form-check-label">
+                    <label class="form-check-label"
+                           th:text="#{order.field.approved}">
                         Approved
                     </label>
+
                 </div>
 
-                <h5 class="mb-3">Order Items</h5>
+                <!-- ITEMS HEADER -->
+                <h5 class="mb-3"
+                    th:text="#{order.items.title}">
+                    Order Items
+                </h5>
 
                 <table class="table table-bordered">
+
                     <thead class="table-light">
                     <tr>
-                        <th>Appliance</th>
-                        <th>Price</th>
-                        <th>Quantity</th>
-                        <th>Total</th>
+                        <th th:text="#{order.column.appliance}">Appliance</th>
+                        <th th:text="#{order.column.price}">Price</th>
+                        <th th:text="#{order.column.quantity}">Quantity</th>
+                        <th th:text="#{order.column.total}">Total</th>
                     </tr>
                     </thead>
 
@@ -55,29 +75,28 @@
 
                     <tr th:each="row, stat : *{orderRowSet}">
 
-                        <td th:text="${row.appliance.name}">
-                            Appliance
-                        </td>
+                        <td th:text="${row.appliance.name}">Appliance</td>
 
                         <td th:text="*{orderRowSet[__${stat.index}__].appliance.price}">
                             0.00
                         </td>
 
                         <td>
-                            <input type="hidden" th:field="*{orderRowSet[__${stat.index}__].appliance.id}"/>
-                            <input type="hidden" th:field="*{orderRowSet[__${stat.index}__].appliance.price}"/>
+                            <input type="hidden"
+                                   th:field="*{orderRowSet[__${stat.index}__].appliance.id}"/>
+
+                            <input type="hidden"
+                                   th:field="*{orderRowSet[__${stat.index}__].appliance.price}"/>
+
                             <input type="number"
                                    min="0"
                                    class="form-control"
                                    th:field="*{orderRowSet[__${stat.index}__].number}"
-                                   th:disabled="${isLocked}"
-                            />
+                                   th:disabled="${isLocked}"/>
                         </td>
 
                         <td>
-                            <span th:text="${row.amount}">
-                                0.00
-                            </span>
+                            <span th:text="${row.amount}">0.00</span>
                         </td>
 
                     </tr>
@@ -85,13 +104,19 @@
                     </tbody>
                 </table>
 
+                <!-- ACTIONS -->
                 <div class="d-flex justify-content-between mt-4">
 
-                    <a href="/orders" class="btn btn-secondary">
+                    <a href="/orders"
+                       class="btn btn-secondary"
+                       th:text="#{btn.back}">
                         Back
                     </a>
 
-                    <button type="submit" class="btn btn-success" th:disabled="${isLocked}">
+                    <button type="submit"
+                            class="btn btn-success"
+                            th:disabled="${isLocked}"
+                            th:text="#{btn.save}">
                         Save Changes
                     </button>
 
@@ -101,7 +126,9 @@
 
         </div>
     </div>
+
 </div>
+
 <div th:insert="~{footer::footer}"></div>
 
 </body>

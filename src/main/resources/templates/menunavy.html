@@ -1,11 +1,18 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
 <body>
+
 <div th:fragment="navy">
+
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+
         <div class="container-fluid">
 
-            <a class="navbar-brand fw-bold" href="/" th:text="#{shop.name}"></a>
+            <a class="navbar-brand fw-bold"
+               href="/"
+               th:text="#{shop.name}">
+            </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                     data-bs-target="#navbarContent">
@@ -15,28 +22,35 @@
             <div class="collapse navbar-collapse" id="navbarContent">
 
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1">
+
                     <li class="nav-item">
                         <a class="nav-link" th:href="@{/}" th:text="#{appliances.menu.name}"></a>
                     </li>
+
                     <li class="nav-item">
                         <a class="nav-link" th:href="@{/manufacturers}" th:text="#{manufacturers.menu.name}"></a>
                     </li>
+
                     <li class="nav-item" sec:authorize="isAuthenticated()">
-                        <a class="nav-link" th:href="@{/orders}" th:text="#{order.menu.name}"></a>
+                        <a class="nav-link" th:href="@{/orders}" th:text="#{orders.menu.name}"></a>
                     </li>
+
                     <li class="nav-item" sec:authorize="hasAnyRole('ADMIN','EMPLOYEE')">
                         <a class="nav-link" th:href="@{/clients}" th:text="#{clients.menu.name}"></a>
                     </li>
+
                     <li class="nav-item" sec:authorize="hasAnyRole('ADMIN','EMPLOYEE')">
                         <a class="nav-link" th:href="@{/employees}" th:text="#{employees.menu.name}"></a>
                     </li>
+
                 </ul>
 
                 <div class="d-flex align-items-center gap-3">
 
                     <a class="btn btn-outline-light btn-sm"
                        sec:authorize="hasRole('CLIENT')"
-                       th:href="@{/cart}">
+                       th:href="@{/cart}"
+                       th:text="#{nav.cart}">
                         Cart
                     </a>
 
@@ -48,7 +62,8 @@
 
                     <a class="btn btn-outline-light btn-sm"
                        sec:authorize="isAnonymous()"
-                       th:href="@{/login}">
+                       th:href="@{/login}"
+                       th:text="#{nav.signin}">
                         Sign in
                     </a>
 
@@ -56,21 +71,36 @@
                         <select name="lang"
                                 onchange="this.form.submit()"
                                 class="form-select form-select-sm">
-                            <option value="en" th:selected="${#locale.language == 'en'}">EN</option>
-                            <option value="uk" th:selected="${#locale.language == 'uk'}">UA</option>
+
+                            <option value="en"
+                                    th:selected="${#locale.language == 'en'}">EN
+                            </option>
+
+                            <option value="uk"
+                                    th:selected="${#locale.language == 'uk'}">UA
+                            </option>
+
                         </select>
                     </form>
 
-                    <form th:action="@{/logout}" method="post" sec:authorize="isAuthenticated()">
-                        <button type="submit" class="btn btn-outline-light btn-sm">
+                    <form th:action="@{/logout}" method="post"
+                          sec:authorize="isAuthenticated()">
+                        <button type="submit"
+                                class="btn btn-outline-light btn-sm"
+                                th:text="#{nav.signout}">
                             Sign out
                         </button>
                     </form>
 
                 </div>
+
             </div>
+
         </div>
+
     </nav>
+
 </div>
+
 </body>
 </html>
