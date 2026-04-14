@@ -41,7 +41,7 @@ public class ClientController {
         );
     }
 
-    @PreAuthorize("isAnonymous()")
+    @PreAuthorize("isAnonymous() || hasAnyRole('ADMIN', 'EMPLOYEE')")
     @GetMapping("/new")
     public ModelAndView newClientPage() {
         return new ModelAndView(
@@ -51,7 +51,7 @@ public class ClientController {
         );
     }
 
-    @PreAuthorize("isAnonymous()")
+    @PreAuthorize("isAnonymous() || hasAnyRole('ADMIN', 'EMPLOYEE')")
     @PostMapping("/new")
     public ModelAndView addNewClient(
             @Validated({OnCreate.class, Default.class}) @ModelAttribute(DTO_KEY) ClientDto clientDto,

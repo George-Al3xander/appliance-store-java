@@ -30,17 +30,15 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
-                .csrf(csrf -> csrf.disable())                                    // safe because SameSite=Strict
+                .csrf(csrf -> csrf.disable())
                 .sessionManagement(s -> s
-                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS)  // no HttpSession created
+                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
                 .authenticationProvider(authenticationProvider())
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(request -> request
                         .requestMatchers(
-                                "/login/**",
-                                "/clients/new",
-                                "/employees/new"
+                                "/login/**"
                         ).anonymous()
                         .requestMatchers(
                                 "/",

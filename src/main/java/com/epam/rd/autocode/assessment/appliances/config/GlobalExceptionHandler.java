@@ -19,7 +19,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public Map<String, String> handleMethodArgumentNotValidException(MethodArgumentNotValidException e) {
+    public String handleMethodArgumentNotValidException(MethodArgumentNotValidException e, Model model) {
         Map<String, String> errorMap = new HashMap<>();
 
         e.getAllErrors().forEach(err -> {
@@ -28,7 +28,9 @@ public class GlobalExceptionHandler {
             errorMap.put(fieldName, message);
         });
 
-        return errorMap;
+        model.addAttribute("message", "No allowed");
+
+        return "error";
     }
 
     @ExceptionHandler(org.springframework.dao.DataAccessException.class)

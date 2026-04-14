@@ -41,7 +41,7 @@ public class EmployeeController {
         );
     }
 
-    @PreAuthorize("isAnonymous()")
+    @PreAuthorize("isAnonymous() || hasAnyRole('ADMIN', 'EMPLOYEE')")
     @GetMapping("/new")
     public ModelAndView registerEmployeePage() {
         return new ModelAndView(
@@ -51,7 +51,7 @@ public class EmployeeController {
         );
     }
 
-    @PreAuthorize("isAnonymous()")
+    @PreAuthorize("isAnonymous() || hasAnyRole('ADMIN', 'EMPLOYEE')")
     @PostMapping("/new")
     public ModelAndView addNewEmployee(
             @Validated({OnCreate.class, Default.class}) @ModelAttribute(DTO_KEY) EmployeeDto employeeDto,
